@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SWR — Software Requirements Specification |
 | Software | `floodlight-eleven.html` |
-| Version | 1.3 (count runs 5 to 0; the receiver always chases) |
+| Version | 1.4 (goal kicks count down from 8) |
 | Parent | [System Requirements](SYSTEM_REQUIREMENTS.md) |
 | Verified by | [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
@@ -408,9 +408,9 @@ Parent: SYS-25 · Method: T · Case: VC-50
 
 Parent: SYS-26 · Method: T · Case: VC-52
 
-**SWR-151 — Referee's count.** When a throw-in or goal kick is handed to its taker, the referee raises his arm and counts down 5, 4, 3, 2, 1, one count a second. His arm chops down on each count, and the count is shown in a badge above his head. When the count reaches 0 the badge shows 0 for a moment.
+**SWR-151 — Referee's count.** When a throw-in or goal kick is handed to its taker, the referee raises his arm and counts down one count a second: 5, 4, 3, 2, 1 for a throw-in; 8, 7, 6, 5, 4, 3, 2, 1 for a goal kick. His arm chops down on each count, and the count is shown in a badge above his head. When the count reaches 0 the badge shows 0 for a moment.
 - If the ball is played before the count ends, play goes on.
-- If the taker still has the ball at 0, that is after 5 s, the other team gets the restart, announced as TOO SLOW: a throw-in from the same spot, or a corner kick instead of a goal kick.
+- If the taker still has the ball at 0, that is after 5 s for a throw-in or 8 s for a goal kick, the other team gets the restart, announced as TOO SLOW with the number of counts: a throw-in from the same spot, or a corner kick instead of a goal kick.
 - There is no count at free kicks, corner kicks, penalties or kick-offs.
 - Computer takers shall never run out of time in simulated matches.
 

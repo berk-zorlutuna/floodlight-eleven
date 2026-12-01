@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | Software Verification Cases |
 | Software | `floodlight-eleven.html` |
-| Version | 1.3 |
+| Version | 1.4 |
 | Verifies | [Software Requirements](SOFTWARE_REQUIREMENTS.md) |
 | Results | [Verification Results](VERIFICATION_RESULTS.md) |
 | Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-53. |
@@ -558,19 +558,19 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
   - he stays within 2 of the pitch and never comes closer than 0.85 to a player
   - his median distance from the ball is 6–25, and he covers more than 100 over the minute
 
-### VC-53 — Referee's five-count at throw-ins and goal kicks
+### VC-53 — Referee's countdown at throw-ins (5) and goal kicks (8)
 - **Requirements:** SWR-151 · **Method:** T, A
 - **Procedure:**
   1. As Harbor City, leave a throw-in untaken, reading the badge and the referee's arm once a second.
   2. Take another throw-in at about 3 s.
-  3. In a computer match, stop the keeper taking a goal kick.
+  3. In a computer match, stop the keeper taking a goal kick, reading the badge once a second.
   4. As the user, hold a kick-off and a free kick for 6.7 s each.
   5. Read the computer teams' time-outs from VC-32.
 - **Pass if:**
   - the badge counts down 5, 4, 3, 2, 1, with the arm raised
   - after 5 s the badge shows 0 and the throw-in goes to the other side at the same spot with TOO SLOW; the 0 then clears
   - the throw taken at 3 s plays on with the count stopped
-  - the held goal kick becomes a corner to the attackers from the corner arc after 5 s
+  - the held goal kick's badge counts down 8, 7, 6, 5, 4, 3, 2, 1; after 8 s it becomes a corner to the attackers from the corner arc, announced as 8 COUNTS UP (the throw-in as 5 COUNTS UP)
   - there is no count at the kick-off or the free kick
   - computer takers never run out of time
 

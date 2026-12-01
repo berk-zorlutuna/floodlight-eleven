@@ -37,3 +37,7 @@ Found while verifying the new features, and corrected before this run:
 ### Version 1.3 (count from five down to zero; receiver always chases)
 
 Requirement changes, not defects: SWR-071 (the receiver always chases, with no cancel and no time limit) and SWR-151 (the count runs 5 to 0). VC-20 and VC-53 were rewritten to match. While adjusting them, two test set-ups needed correcting: the delayed-receiver check let the ball roll to a parked opponent, and the count check did not allow for the new count at the other team's throw-in.
+
+### Version 1.4 (goal kicks count down from eight)
+
+A requirement change, not a defect: SWR-151 now gives goal kicks 8 counts and throw-ins 5. VC-53 now reads the goal-kick countdown. Its timing tolerance was widened slightly: the test starts timing a frame or two after the count begins, so 8 s measures as about 7.87 s.

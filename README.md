@@ -53,7 +53,7 @@ Press **CAREER MODE** on the start screen to found your own club:
 - Sliding tackles for you and the computer defenders
 - Ball physics with bounces, rolling friction, posts and crossbar
 - Throw-ins, corners, goal kicks, kick-offs (held as set pieces until played), half time and full time
-- A referee on the pitch who follows play and counts down from five to zero at throw-ins and goal kicks; too slow, and the restart goes to the other team (a goal kick becomes a corner)
+- A referee on the pitch who follows play and counts down at throw-ins (from five) and goal kicks (from eight); too slow, and the restart goes to the other team (a goal kick becomes a corner)
 - Offside, judged at the moment of the pass and flagged when the offside player receives the ball
 - Fouls with free kicks and penalties, yellow cards, second yellows and straight reds; a sent-off player leaves the pitch for the rest of the match
 - Scoreboard, match clock, mini-map and shot-power bar

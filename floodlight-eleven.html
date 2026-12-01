@@ -545,7 +545,8 @@ cardMesh.visible=false;scene.add(cardMesh);
 const referee={x:-4,z:-12,vx:0,vz:0,fa:0,phase:0,mesh:makePlayerMesh({shirt:0xd4f531,shorts:0x111418,socks:0x111418,gk:0xd4f531},false)};
 referee.mesh.mats.skin.color.setHex(SKIN[2]);referee.mesh.mats.hair.color.setHex(HAIR[4]);
 // the referee's count at throw-ins and goal kicks: five seconds to put the ball in play
-const rc={on:false,t:0,type:null,team:null,taker:null,x:0,z:0,zeroT:0};
+const rc={on:false,t:0,limit:5,type:null,team:null,taker:null,x:0,z:0,zeroT:0};
+const COUNT_FROM={throw:5,goalkick:8}; // seconds the referee allows, counted down to 0
 const cardFx={p:null,t:0};
 
 // marker for controlled player
@@ -1351,7 +1352,7 @@ function startRestart(type,team,x,z,info){
   if(info.card){const q=info.who,red=info.card==='red';
     banner(`<span class="${red?'rd':'yc'}">${red?'RED CARD':'YELLOW CARD'}</span>`,`${info.second?'SECOND YELLOW · ':''}${q.team.name.toUpperCase()} No. ${q.num} · ${what}`,2500);
     if(red)sfx.swell(0.7,2.5);}
-  else if(info.wasted)banner('TOO SLOW',`5 COUNTS UP · ${type==='corner'?'CORNER':'THROW-IN'} · ${tn}`,1600);
+  else if(info.wasted)banner('TOO SLOW',`${info.wasted} COUNTS UP · ${type==='corner'?'CORNER':'THROW-IN'} · ${tn}`,1600);
   else if(info.offside)banner('OFFSIDE',`FREE KICK · ${tn}`,1300);
   else if(type==='penalty')banner('PENALTY!',tn,1900);
   else if(type==='freekick')banner('FOUL',`FREE KICK · ${tn}`,1300);
@@ -1391,7 +1392,7 @@ function step(dt){
   }else if(state==='restart'){
     stateT-=dt;
     if(stateT<=0&&!restartReady()){restart.wait=(restart.wait||0)+dt;if(restart.wait>=2.5)enforceRestart();} // wait for players to retreat, then move stragglers
-    if(stateT<=0&&restartReady()){const tk=restart.taker;if(restart.type==='throw'||restart.type==='goalkick')Object.assign(rc,{on:true,t:0,type:restart.type,team:restart.team,taker:tk,x:ball.x,z:ball.z});ball.owner=tk;ball.lastTouch=restart.team;ball.lock=restart.type==='goalkick'?null:restart.type;ball.gkick=restart.type==='goalkick';tk.decideT=restart.type==='penalty'?1.1:0.7;tk.holdT=restart.type==='goalkick'?0.3:0;state='play';restart=null;}
+    if(stateT<=0&&restartReady()){const tk=restart.taker;if(restart.type==='throw'||restart.type==='goalkick')Object.assign(rc,{on:true,t:0,limit:COUNT_FROM[restart.type],type:restart.type,team:restart.team,taker:tk,x:ball.x,z:ball.z});ball.owner=tk;ball.lastTouch=restart.team;ball.lock=restart.type==='goalkick'?null:restart.type;ball.gkick=restart.type==='goalkick';tk.decideT=restart.type==='penalty'?1.1:0.7;tk.holdT=restart.type==='goalkick'?0.3:0;state='play';restart=null;}
   }
   computeChasers();
   const live=state==='play'||state==='restart';
@@ -1411,7 +1412,7 @@ function step(dt){
   if(humanTeam&&live)humanUpdate(dt);
   else{ui.power.hidden=true;act.pass=act.lob=act.sw=act.slide=act.thru=act.skill=false;act.charging=false;act.charge=0;}
   updatePlayers(dt);updateReferee(dt);
-  if(rc.on){if(state!=='play'||ball.owner!==rc.taker)rc.on=false;else{rc.t+=dt;if(rc.t>=5)timeWasted();}}
+  if(rc.on){if(state!=='play'||ball.owner!==rc.taker)rc.on=false;else{rc.t+=dt;if(rc.t>=rc.limit)timeWasted();}}
   if(rc.zeroT>0)rc.zeroT=Math.max(0,rc.zeroT-dt);
   for(let i=0;i<2;i++){updateBall(dt/2);checkPossession(dt/2);checkOut();if(state!=='play'&&state!=='goal')break;}
 }
@@ -1437,8 +1438,8 @@ function updateReferee(dt){
 }
 function timeWasted(){ // five counts are up: the restart goes to the other side
   const r={...rc},opp=r.team.opp;rc.on=false;rc.zeroT=1.2;emit('wasted',{team:r.team,type:r.type}); // the badge shows 0 for a moment
-  if(r.type==='throw')startRestart('throw',opp,r.x,r.z,{wasted:true});
-  else startRestart('corner',opp,sgn(r.x)*(HL-0.4),sgn(r.z||1)*(HW-0.4),{wasted:true});
+  if(r.type==='throw')startRestart('throw',opp,r.x,r.z,{wasted:r.limit});
+  else startRestart('corner',opp,sgn(r.x)*(HL-0.4),sgn(r.z||1)*(HW-0.4),{wasted:r.limit});
 }
 function fullTime(){
   state='fulltime';rc.on=false;sfx.whistle(3);ball.owner=null;
@@ -1512,7 +1513,7 @@ function updateHUD(){
   rctx.fillStyle='#fff';rctx.beginPath();rctx.arc(mx(ball.x),mz(ball.z),4,0,Math.PI*2);rctx.fill();
   updateNameTag();
   {const el=$('refCount'),show=(rc.on||rc.zeroT>0)&&!attract;el.hidden=!show;if(show){_v3.set(referee.x,2.6,referee.z).project(camera);
-    el.style.transform=`translate(${((_v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-_v3.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const n=rc.on?String(Math.max(1,5-Math.floor(rc.t))):'0';if(el.textContent!==n)el.textContent=n;}}
+    el.style.transform=`translate(${((_v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-_v3.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const n=rc.on?String(Math.max(1,rc.limit-Math.floor(rc.t))):'0';if(el.textContent!==n)el.textContent=n;}}
 }
 
 // ---------- career mode ----------
