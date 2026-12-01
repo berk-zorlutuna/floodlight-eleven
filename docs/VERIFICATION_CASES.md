@@ -477,7 +477,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
   1. Simulate 12 matches, counting improvements.
   2. Set three players to 20 with room to grow, three to 32 and five to 36, then end the season.
 - **Pass if:**
-  - at least one starter improves during the 12 matches
+  - during the 12 matches at least one player gains attribute points, and none of those is over 27
   - every remaining player is a year older
   - the 20-year-olds all improve and the 32-year-olds all decline
   - at least one 36-year-old retires

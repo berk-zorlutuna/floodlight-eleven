@@ -47,3 +47,4 @@ A requirement change, not a defect: SWR-151 now gives goal kicks 8 counts and th
 | Case | Finding | Kind | Correction |
 | --- | --- | --- | --- |
 | VC-52 | While recording a goal-kick clip, the referee's fluorescent yellow was nearly the same as Northvale's goalkeeper kit, so the keeper and the referee were hard to tell apart. VC-52 compared the referee only with the outfield shirts. | Software defect, and a gap in the test | Before each match the referee now wears whichever of five kits differs most from both teams' shirts and goalkeepers. VC-52 now includes the goalkeepers. |
+| VC-44 | The development check counted overall-rating increases, but a single +1 attribute often does not change the rounded overall, so 12 matches could show none. | Test error | The check now counts attribute gains (the behaviour SWR-124 describes), and also confirms no player over 27 develops. |

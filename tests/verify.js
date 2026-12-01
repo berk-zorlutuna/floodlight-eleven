@@ -597,8 +597,9 @@ function careerCases(pg) {
       return { pass: ok, evidence: `Market lists ${r.mk} players, priced by rating and age ${r.priced}. With 0 coins every paid player's Buy is disabled ${r.disabledPoor}. Buying the first player for ${r.price} coins took the coins and added him to the squad and line-up ${r.bought}. At 25 players Buy is disabled ${r.fullMsg}. Selling returned 60% of value (${r.sv} coins) and removed him ${r.sold}. At 16 players every Sell is disabled and the eleven is still complete ${r.minDisabled}. After one match the market had new players ${r.refreshed}.` };
     } },
     { id: 'VC-44', title: 'Player development, ageing and youth', reqs: ['SWR-124'], method: 'T', async run() {
-      const r = await ev(() => { const fe = window.__fe; C.found('Growth FC'); const c = fe.career; let grew = 0;
-        for (let i = 0; i < 12; i++) { C.act('sim'); if (fe.cv.result) grew += fe.cv.result.grew.length; C.ack(); }
+      const r = await ev(() => { const fe = window.__fe; C.found('Growth FC'); const c = fe.career; const attrSum = d => Object.values(d.a).reduce((x, y) => x + y, 0), before = new Map(c.squad.map(d => [d.id, attrSum(d)]));
+        for (let i = 0; i < 12; i++) { C.act('sim'); C.ack(); }
+        const grew = c.squad.filter(d => attrSum(d) > before.get(d.id)).length, grewOld = c.squad.filter(d => d.age > 27 && attrSum(d) > before.get(d.id)).length;
         const sq = c.squad; const young = sq.slice(0, 3), old = sq.slice(3, 6), vets = sq.slice(6, 11);
         young.forEach(d => { d.age = 20; d.pot = d.ovr + 10; }); old.forEach(d => { d.age = 32; }); vets.forEach(d => { d.age = 36; });
         const snap = sq.map(d => ({ id: d.id, age: d.age, ovr: d.ovr })), ids = new Set(sq.map(d => d.id)); c.cup.winner = null; fe.careerApi.seasonEnd(); const s = fe.cv.season; fe.cv.season = null;
@@ -606,9 +607,9 @@ function careerCases(pg) {
         const youngUp = young.every(d => !now(d.id) || now(d.id).ovr > snap.find(x => x.id === d.id).ovr), oldDown = old.every(d => !now(d.id) || now(d.id).ovr < snap.find(x => x.id === d.id).ovr);
         const retired = vets.filter(d => !now(d.id)).length, youth = c.squad.filter(d => !ids.has(d.id));
         const lineupOk = c.lineup.length === c.squad.length && c.squad.find(d => d.id === c.lineup[0]).pos === 'GK';
-        return { grew, aged, youngUp, oldDown, retired, size: c.squad.length, youth: youth.length, youthAge: youth.every(d => d.age === 17), report: s.changes.retired.length === retired && s.changes.youth.length === youth.length, lineupOk }; });
-      const ok = r.grew > 0 && r.aged && r.youngUp && r.oldDown && r.retired >= 1 && r.size >= 18 && (r.youth === 0 || r.youthAge) && r.report && r.lineupOk;
-      return { pass: ok, evidence: `Across 12 simulated matches, ${r.grew} starters improved their overall rating. At the end of the season every remaining player is a year older ${r.aged}; three 20-year-olds with room to grow all improved ${r.youngUp}; three 32-year-olds all declined ${r.oldDown}; ${r.retired} of five 36-year-olds retired; ${r.youth} 17-year-old youth players joined, leaving ${r.size} players. The season report lists the retirements and youth players ${r.report}, and the new line-up is complete with a keeper in goal ${r.lineupOk}.` };
+        return { grew, grewOld, aged, youngUp, oldDown, retired, size: c.squad.length, youth: youth.length, youthAge: youth.every(d => d.age === 17), report: s.changes.retired.length === retired && s.changes.youth.length === youth.length, lineupOk }; });
+      const ok = r.grew > 0 && r.grewOld === 0 && r.aged && r.youngUp && r.oldDown && r.retired >= 1 && r.size >= 18 && (r.youth === 0 || r.youthAge) && r.report && r.lineupOk;
+      return { pass: ok, evidence: `Across 12 simulated matches, ${r.grew} players gained attribute points, none of them over 27 (${r.grewOld}). At the end of the season every remaining player is a year older ${r.aged}; three 20-year-olds with room to grow all improved ${r.youngUp}; three 32-year-olds all declined ${r.oldDown}; ${r.retired} of five 36-year-olds retired; ${r.youth} 17-year-old youth players joined, leaving ${r.size} players. The season report lists the retirements and youth players ${r.report}, and the new line-up is complete with a keeper in goal ${r.lineupOk}.` };
     } },
     { id: 'VC-45', title: 'Stadium expansion', reqs: ['SWR-131'], method: 'T', async run() {
       const r = await ev(() => { const fe = window.__fe, M = fe.model; C.found('Ground FC'); const c = fe.career; c.coins = 1000; C.act('tab', '[data-v="club"]');
