@@ -431,7 +431,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
      - sideways miss over 120 passes of 25 m (passing 95 v 40)
      - share of 150 shots from 20 m on target (shooting 95 v 40)
      - standing tackles won over 60 trials against a 70-rated dribbler (defending 95 v 35)
-     - saves over 60 shots at the keeper (goalkeeping 95 v 40)
+     - saves over 160 shots at the keeper (goalkeeping 95 v 40)
      - stamina used in 5 s of sprinting (stamina 95 v 40)
 - **Pass if:**
   - the player model is correct and shirt numbers are unique
