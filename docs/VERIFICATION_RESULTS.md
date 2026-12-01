@@ -3,12 +3,12 @@
 | | |
 | --- | --- |
 | Document | Software Verification Results |
-| Software under test | `floodlight-eleven.html` at commit `097ce87` |
-| Run | 2026-12-01 10:53 UTC |
+| Software under test | `floodlight-eleven.html` at commit `b9fc1a2` |
+| Run | 2026-12-01 10:54 UTC |
 | Procedure | [Verification Cases](VERIFICATION_CASES.md), executed by `tests/verify.js` |
 | Environment | Headless Chromium 153.0.8010.12, Node v22.23.4, linux 6.18.44-fc-v1045; three.js r128 served from the local npm package; web fonts blocked |
 | Random seed | 20261117 (`Math.random` is seeded, so a rerun on the same code gives the same results) |
-| Duration | 58 s |
+| Duration | 56 s |
 
 ## 1. Summary
 
@@ -16,7 +16,7 @@
 
 Failed cases:
 
-- **VC-53** Referee's five-count at throw-ins and goal kicks (SWR-151)
+- **VC-41** Player model and ratings in play (SWR-120, SWR-122)
 
 ## 2. Results by case
 
@@ -62,7 +62,7 @@ Failed cases:
 | [VC-38](#vc-38) | Playing a career fixture in 3D | SWR-115, SWR-130, SWR-131 | T | **PASS** |
 | [VC-39](#vc-39) | Match earnings | SWR-116 | T | **PASS** |
 | [VC-40](#vc-40) | Saving, reloading, export, import, delete | SWR-117 | T | **PASS** |
-| [VC-41](#vc-41) | Player model and ratings in play | SWR-120, SWR-122 | T | **PASS** |
+| [VC-41](#vc-41) | Player model and ratings in play | SWR-120, SWR-122 | T | **FAIL** |
 | [VC-42](#vc-42) | Formation and line-up | SWR-121 | T | **PASS** |
 | [VC-43](#vc-43) | Transfer market | SWR-123 | T | **PASS** |
 | [VC-44](#vc-44) | Player development, ageing and youth | SWR-124 | T | **PASS** |
@@ -74,7 +74,7 @@ Failed cases:
 | [VC-50](#vc-50) | Name tag over the controlled player | SWR-144 | T | **PASS** |
 | [VC-51](#vc-51) | Kick-off as a set piece | SWR-027 | T | **PASS** |
 | [VC-52](#vc-52) | Referee on the pitch | SWR-150 | T | **PASS** |
-| [VC-53](#vc-53) | Referee's five-count at throw-ins and goal kicks | SWR-151 | T, A | **FAIL** |
+| [VC-53](#vc-53) | Referee's five-count at throw-ins and goal kicks | SWR-151 | T, A | **PASS** |
 
 ## 3. Requirement coverage
 
@@ -127,9 +127,9 @@ Failed cases:
 | SWR-115 | Playing or simulating a fixture | VC-38 | PASS |
 | SWR-116 | Match earnings | VC-39 | PASS |
 | SWR-117 | Saving | VC-40 | PASS |
-| SWR-120 | Players | VC-41 | PASS |
+| SWR-120 | Players | VC-41 | FAIL |
 | SWR-121 | Formation and line-up | VC-42 | PASS |
-| SWR-122 | Ratings in play | VC-41 | PASS |
+| SWR-122 | Ratings in play | VC-41 | FAIL |
 | SWR-123 | Transfer market | VC-43 | PASS |
 | SWR-124 | Development and ageing | VC-44 | PASS |
 | SWR-130 | Identity in matches | VC-38 | PASS |
@@ -140,7 +140,7 @@ Failed cases:
 | SWR-143 | Substitutions | VC-49 | PASS |
 | SWR-144 | Name tag | VC-50 | PASS |
 | SWR-150 | Referee on the pitch | VC-52 | PASS |
-| SWR-151 | Referee's count | VC-53 | FAIL |
+| SWR-151 | Referee's count | VC-53 | PASS |
 | SWR-100 | Simulation cost | VC-30 | PASS |
 | SWR-101 | Frame rate | VC-31 | NOT RUN (manual) |
 
@@ -300,13 +300,13 @@ Emulated phone 844 × 390 with touch (coarse pointer true). Touch controls shown
 
 **Heads-up display** — SWR-092 — PASS
 
-Scoreboard shown true: HAR 0–0 NOR, clock 6' (expected 6'), 1ST HALF. Camera label true, mini-map true, key hints true when playing and false in Watch mode, power bar false when not shooting. Screenshot: docs/verification/hud-desktop.png.
+Scoreboard shown true: HAR 0–0 NOR, clock 5' (expected 5'), 1ST HALF. Camera label true, mini-map true, key hints true when playing and false in Watch mode, power bar false when not shooting. Screenshot: docs/verification/hud-desktop.png.
 
 ### VC-27
 
 **Pause, resume, back to menu** — SWR-093 — PASS
 
-P showed the pause screen true ("Harbor City 0 – 0 Northvale · 0'"); clock frozen for 1 s true. RESUME hid it true; the clock then advanced 2.38 s of play in 3 s of real time. Esc then "Back to menu" returned to the start menu true.
+P showed the pause screen true ("Harbor City 0 – 0 Northvale · 0'"); clock frozen for 1 s true. RESUME hid it true; the clock then advanced 2.67 s of play in 3 s of real time. Esc then "Back to menu" returned to the start menu true.
 
 ### VC-28
 
@@ -324,7 +324,7 @@ Audio contexts before KICK OFF 0, after 1. Oscillators (whistle) 0 → 2 at kick
 
 **Simulation step cost** — SWR-100 — PASS
 
-3600 steps (60 s of match time) in 57 ms of CPU: 0.016 ms per step on the verification machine.
+3600 steps (60 s of match time) in 60 ms of CPU: 0.017 ms per step on the verification machine.
 
 ### VC-31
 
@@ -336,13 +336,13 @@ Manual demonstration: play a 5-minute match on a computer with a hardware GPU an
 
 **Simulated computer-vs-computer matches** — SWR-032, SWR-061, SWR-073, SWR-082 — PASS
 
-10 matches of 5 minutes, both teams computer-controlled. Shots 108, goals 23: conversion 21.3% (2.3 goals per match). Ground passes received 581/729 (79.7%). Lofted passes received 482/642 (75.1%). Per match: sliding tackles 4.8, offsides 0.1, fouls 1.5, yellow cards 0.4, red cards 0.10.
+10 matches of 5 minutes, both teams computer-controlled. Shots 119, goals 35: conversion 29.4% (3.5 goals per match). Ground passes received 629/775 (81.2%). Lofted passes received 469/604 (77.6%). Per match: sliding tackles 4.0, offsides 0.2, fouls 3.5, yellow cards 0.9, red cards 0.00.
 
 ### VC-33
 
 **Scripted-user pass completion** — SWR-073 — PASS
 
-6 matches of 5 minutes as Harbor City. The scripted user dribbles toward goal, passes with J every 0.7–1.7 s and keeps holding the forward key for 0.5 s after each pass. User ground passes received 20/21 (95.2%); 1 lost by the receiver within 1.5 of the ball, the rest intercepted on the way.
+6 matches of 5 minutes as Harbor City. The scripted user dribbles toward goal, passes with J every 0.7–1.7 s and keeps holding the forward key for 0.5 s after each pass. User ground passes received 21/26 (80.8%); 1 lost by the receiver within 1.5 of the ball, the rest intercepted on the way.
 
 ### VC-34
 
@@ -360,7 +360,7 @@ Create screen shown true. Typed name cut to 22 characters: "Test Rovers Football
 
 **Season structure, league table and cup** — SWR-111, SWR-112, SWR-114 — PASS
 
-14 matchdays of 4 matches with all 8 clubs each time: true; 56 distinct home-and-away pairings (8 × 7 = 56). Event order LLLC0LLLLC1LLLLC2LLL (L league, C0–C2 cup rounds). After 13 simulated matchdays: every club has 13 played with W+D+L = 13, goals for = goals against overall, table sorted by points, goal difference, goals: true. Cup: quarter-finals 4, semi-finals 2, final 1, winner set, every winner consistent with score or penalties: true (2 ties went to penalties). Final matchday led to the end-of-season screen true; history has 1 season; now season 2.
+14 matchdays of 4 matches with all 8 clubs each time: true; 56 distinct home-and-away pairings (8 × 7 = 56). Event order LLLC0LLLLC1LLLLC2LLL (L league, C0–C2 cup rounds). After 13 simulated matchdays: every club has 13 played with W+D+L = 13, goals for = goals against overall, table sorted by points, goal difference, goals: true. Cup: quarter-finals 4, semi-finals 2, final 1, winner set, every winner consistent with score or penalties: true (3 ties went to penalties). Final matchday led to the end-of-season screen true; history has 1 season; now season 2.
 
 ### VC-37
 
@@ -378,19 +378,19 @@ PLAY MATCH started the 3D match true with the user controlling "Pitch Test" (awa
 
 **Match earnings** — SWR-116 — PASS
 
-W (away, 3 scored): Win bonus +150, Goals scored (3) +45; total 195, coins +195. D (home, 2 scored): Draw bonus +70, Goals scored (2) +30, Gate receipts, 1,639 fans +41; total 141, coins +141. L (away, 0 scored): Appearance fee +30, Goals scored (0) +0; total 30, coins +30.
+W (away, 3 scored): Win bonus +150, Goals scored (3) +45; total 195, coins +195. D (home, 2 scored): Draw bonus +70, Goals scored (2) +30, Gate receipts, 1,829 fans +46; total 146, coins +146. L (away, 0 scored): Appearance fee +30, Goals scored (0) +0; total 30, coins +30.
 
 ### VC-40
 
 **Saving, reloading, export, import, delete** — SWR-117 — PASS
 
-Before reload: {"name":"Saved FC","coins":5975,"ev":2,"squad":19,"P":2}. After reloading the page and opening Career: {"name":"Saved FC","coins":5975,"ev":2,"squad":19,"P":2,"hub":"Saved FC"} (identical true). Export downloaded "floodlight-eleven-flt-season1.json" with club "Saved FC" and 5975 coins. Delete (confirmed): career cleared true, storage entry removed true, create screen shown true. Importing the exported file restored "Saved FC" with 5975 coins ("Save imported."). Importing an unrelated JSON file was refused ("That file is not a Floodlight Eleven career save.") and kept the career.
+Before reload: {"name":"Saved FC","coins":5832,"ev":2,"squad":19,"P":2}. After reloading the page and opening Career: {"name":"Saved FC","coins":5832,"ev":2,"squad":19,"P":2,"hub":"Saved FC"} (identical true). Export downloaded "floodlight-eleven-flt-season1.json" with club "Saved FC" and 5832 coins. Delete (confirmed): career cleared true, storage entry removed true, create screen shown true. Importing the exported file restored "Saved FC" with 5832 coins ("Save imported."). Importing an unrelated JSON file was refused ("That file is not a Floodlight Eleven career save.") and kept the career.
 
 ### VC-41
 
-**Player model and ratings in play** — SWR-120, SWR-122 — PASS
+**Player model and ratings in play** — SWR-120, SWR-122 — FAIL
 
-Squad of 18: attributes 15–99, overall = position-weighted sum, potential ≥ overall, names, ages and numbers present: true; shirt numbers unique true. Rated 90 v 50 for pace, run speed 7.31 v 6.21 m/s. Passing 95 v 40: mean sideways miss over 25 m 0.12 v 0.58 m. Shooting 95 v 40: share of shots from 20 m on target 0.93 v 0.77. Defending 95 v 35 against a 70 dribbler: standing tackles won 0.90 v 0.43. Goalkeeping 95 v 40: shots saved or parried 0.93 v 0.68. Stamina 95 v 40: stamina used in 5 s of sprinting 0.019 v 0.030.
+Squad of 18: attributes 15–99, overall = position-weighted sum, potential ≥ overall, names, ages and numbers present: true; shirt numbers unique true. Rated 90 v 50 for pace, run speed 7.31 v 6.21 m/s. Passing 95 v 40: mean sideways miss over 25 m 0.12 v 0.55 m. Shooting 95 v 40: share of shots from 20 m on target 0.94 v 0.77. Defending 95 v 35 against a 70 dribbler: standing tackles won 0.88 v 0.67. Goalkeeping 95 v 40: shots saved or parried 0.88 v 0.78. Stamina 95 v 40: stamina used in 5 s of sprinting 0.017 v 0.027.
 
 ### VC-42
 
@@ -402,13 +402,13 @@ Choosing 4-3-3 re-picked the eleven with a goalkeeper in slot 1: true; slots sho
 
 **Transfer market** — SWR-123 — PASS
 
-Market lists 19 players, priced by rating and age true. With 0 coins every paid player's Buy is disabled true. Buying the first player for 315 coins took the coins and added him to the squad and line-up true. At 25 players Buy is disabled true. Selling returned 60% of value (96 coins) and removed him true. At 16 players every Sell is disabled and the eleven is still complete true. After one match the market had new players true.
+Market lists 19 players, priced by rating and age true. With 0 coins every paid player's Buy is disabled true. Buying the first player for 355 coins took the coins and added him to the squad and line-up true. At 25 players Buy is disabled true. Selling returned 60% of value (117 coins) and removed him true. At 16 players every Sell is disabled and the eleven is still complete true. After one match the market had new players true.
 
 ### VC-44
 
 **Player development, ageing and youth** — SWR-124 — PASS
 
-Across 12 simulated matches, 6 starters improved their overall rating. At the end of the season every remaining player is a year older true; three 20-year-olds with room to grow all improved true; three 32-year-olds all declined true; 2 of five 36-year-olds retired; 2 17-year-old youth players joined, leaving 18 players. The season report lists the retirements and youth players true, and the new line-up is complete with a keeper in goal true.
+Across 12 simulated matches, 4 starters improved their overall rating. At the end of the season every remaining player is a year older true; three 20-year-olds with room to grow all improved true; three 32-year-olds all declined true; 2 of five 36-year-olds retired; 2 17-year-old youth players joined, leaving 18 players. The season report lists the retirements and youth players true, and the new line-up is complete with a keeper in goal true.
 
 ### VC-45
 
@@ -420,25 +420,25 @@ With 1,000 coins the 1,200-coin upgrade is disabled true. With 1,300 coins, expa
 
 **Through balls** — SWR-140 — PASS
 
-20 trials: I played 20 passes, 20 flagged as through balls to the runner; 20 sent into space at least 2 ahead of him; 20 reached him. Computer teams played 33 through balls in 10 simulated matches (3.3 per match).
+20 trials: I played 20 passes, 20 flagged as through balls to the runner; 20 sent into space at least 2 ahead of him; 20 reached him. Computer teams played 23 through balls in 10 simulated matches (2.3 per match).
 
 ### VC-47
 
 **Skill moves** — SWR-141 — PASS
 
-A defender kept on the ball for 0.35 s took it 23 times in 80 trials without a skill move and 0 times in 77 trials where the move started (3 did not start because control had not passed to the dribbler). Pressing O started a 0.38 s move with a 1.28 s cooldown, cost 0.030 stamina and carried the player 2.3 with the ball (still his: true); pressing again at once did nothing true. Computer dribblers made 98 skill moves in 10 matches (9.8 per match).
+A defender kept on the ball for 0.35 s took it 36 times in 80 trials without a skill move and 0 times in 79 trials where the move started (1 did not start because control had not passed to the dribbler). Pressing O started a 0.38 s move with a 1.28 s cooldown, cost 0.030 stamina and carried the player 2.3 with the ball (still his: true); pressing again at once did nothing true. Computer dribblers made 99 skill moves in 10 matches (9.9 per match).
 
 ### VC-48
 
 **Stamina** — SWR-142 — PASS
 
-5 s of sprinting used 0.024 stamina; 5 s of running 0.015. Standing still for 5 s recovered 0.006. Running speed at 20% stamina is 89% of a fresh player's. Half time took every player from 0.50 to at least 0.65. Average outfield stamina at full time over 10 simulated matches: 0.68.
+5 s of sprinting used 0.024 stamina; 5 s of running 0.015. Standing still for 5 s recovered 0.006. Running speed at 20% stamina is 89% of a fresh player's. Half time took every player from 0.50 to at least 0.65. Average outfield stamina at full time over 10 simulated matches: 0.75.
 
 ### VC-49
 
 **Substitutions** — SWR-143 — PASS
 
-Pause menu shows Substitutions true; it opens the panel true. Swapping a tired player for the first substitute put the new player on with full stamina true; 1 used, 4 left on the bench; announced "HAR SUBSTITUTION · ON M. Holm · OFF Z. Bonnet". After 5 substitutions every button is disabled true. Done returns to the pause menu true; in Watch mode the button is hidden true. Computer teams made 25 substitutions in 10 matches, at most 3 per team per match, the earliest at 63.8'.
+Pause menu shows Substitutions true; it opens the panel true. Swapping a tired player for the first substitute put the new player on with full stamina true; 1 used, 4 left on the bench; announced "HAR SUBSTITUTION · ON M. Holm · OFF Z. Bonnet". After 5 substitutions every button is disabled true. Done returns to the pause menu true; in Watch mode the button is hidden true. Computer teams made 47 substitutions in 10 matches, at most 3 per team per match, the earliest at 63.2'.
 
 ### VC-50
 
@@ -456,13 +456,13 @@ Computer kick-off: the ball was held as a set piece for 0.58 s, during which no 
 
 **Referee on the pitch** — SWR-150 — PASS
 
-The referee figure is in the scene true and is not one of the 22 players true; kit #d4f531, colour distance from both teams' shirts at least 197. Over 240 samples (60 s of play) he stayed on or beside the pitch true, never closer than 0.90 to a player, kept a median 18.9 from the ball (90th percentile 34.5) and covered 325.
+The referee figure is in the scene true and is not one of the 22 players true; kit #d4f531, colour distance from both teams' shirts at least 197. Over 240 samples (60 s of play) he stayed on or beside the pitch true, never closer than 1.41 to a player, kept a median 19.1 from the ball (90th percentile 29.2) and covered 314.
 
 ### VC-53
 
-**Referee's five-count at throw-ins and goal kicks** — SWR-151 — FAIL
+**Referee's five-count at throw-ins and goal kicks** — SWR-151 — PASS
 
-Untaken throw-in by the user: the badge over the referee read 1, 2, 3, 4, 5 a second apart with his arm raised (rotation -2.90); after 4.92 s the throw-in was given to the other side at the same spot (Δx 0.01, Δz 0.05) with "TOO SLOW5 COUNTS UP · THROW-IN · NORTHVALE", and the badge was then hidden true. A throw-in taken at about 3 s: passed true, count stopped true, play went on true. A goal kick held by the keeper: after 5.00 s a corner to the attacking side true from the corner arc (52.10, 33.60). No count while the user held freekick for 6.7 s: true. Computer takers ran out of time 0 times in 10 simulated matches.
+Untaken throw-in by the user: the badge over the referee read 1, 2, 3, 4, 5 a second apart with his arm raised (rotation -2.90); after 4.92 s the throw-in was given to the other side at the same spot (Δx 0.01, Δz 0.05) with "TOO SLOW5 COUNTS UP · THROW-IN · NORTHVALE", and the badge was then hidden true. A throw-in taken at about 3 s: passed true, count stopped true, play went on true. A goal kick held by the keeper: after 5.00 s a corner to the attacking side true from the corner arc (52.10, 33.60). No count while the user held kickoff and freekick for 6.7 s: true. Computer takers ran out of time 0 times in 10 simulated matches.
 
 ## 5. Defects found and corrected during verification
 

@@ -722,7 +722,7 @@ function refCases(pg) {
         T.until(() => fe.state === 'restart', 120); T.until(() => fe.state === 'play', 600); gk.decideT = 99; gk.holdT = 99; k = 0; while (fe.state === 'play' && k < 400) { T.step(1); k++; }
         o.gk = { secs: k / 60, type: fe.restart && fe.restart.type, team: fe.restart && fe.restart.team === att, x: fe.ball.x, z: fe.ball.z, HL, HW }; gk.decideT = 0; gk.holdT = 0;
         // no count at free kicks, corners or kick-offs
-        T.start(0); T.until(() => fe.state === 'play', 600); let other = []; const hold = () => { let c = false; for (let i = 0; i < 400; i++) { T.step(1); if (fe.rc.on) c = true; } return c || fe.state !== 'play'; };
+        for (let k = 0; k < 12; k++) { T.start(0); T.until(() => fe.state === 'play', 600); if (fe.ball.owner && fe.ball.owner.team === fe.humanTeam) break; } let other = []; const hold = () => { let c = false; for (let i = 0; i < 400; i++) { T.step(1); if (fe.rc.on) c = true; } return c || fe.state !== 'play'; };
         if (fe.ball.lock === 'kickoff' && fe.ball.owner.team === fe.humanTeam) other.push(['kickoff', hold()]);
         T.press('KeyJ'); T.step(30); T.toPlay(); T.reset(); const A = fe.teams[0], B = A.opp, c = A.players[6], qq = B.players[6]; T.park([c, qq]); c.x = A.dir * 5; c.z = 0; qq.x = c.x - A.dir * 0.8; qq.z = 0; fe.foul(qq, c, false); T.until(() => fe.state === 'play', 900);
         if (fe.ball.owner && fe.ball.owner.team === A) other.push([fe.ball.lock, hold()]);
