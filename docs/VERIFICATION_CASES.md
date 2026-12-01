@@ -430,7 +430,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
   2. In a quick match, compare a high rating with a low one for:
      - run speed (pace 90 v 50)
      - sideways miss over 120 passes of 25 m (passing 95 v 40)
-     - share of 150 shots from 20 m on target (shooting 95 v 40)
+     - share of 300 shots from 20 m on target (shooting 95 v 40)
      - standing tackles won over 60 trials against a 70-rated dribbler (defending 95 v 35)
      - saves over 160 shots at the keeper (goalkeeping 95 v 40)
      - stamina used in 5 s of sprinting (stamina 95 v 40)
