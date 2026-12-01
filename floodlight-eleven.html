@@ -1490,7 +1490,7 @@ function updateMeshes(dt){
 function updateCamera(dt){
   const c=CAMS[camMode],portrait=camera.aspect<1,hk=portrait?1.5:camera.aspect<1.4?1.2:1,dk=portrait?0.9:hk;
   const lim=portrait?HL:camMode===2?HL-20:HL-8;
-  const tx=clamp(ball.x,-lim,lim),tz=ball.z*0.45;
+  const tx=clamp(ball.x,-lim,lim),tz=ball.z*(Math.abs(ball.z)>HW-8?0.75:0.45); // swing toward a touchline so throw-ins stay in view
   const k=Math.min(1,dt*2.4);camX+=(tx-camX)*k;camZ+=(tz-camZ)*k;
   if(portrait){camera.position.set(camX,58,camZ+20);camera.lookAt(camX,0,camZ);return;}
   camera.position.set(camX,c.h*hk,camZ+c.d*dk+(camMode===0?6:0));
