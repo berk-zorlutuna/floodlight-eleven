@@ -1,11 +1,11 @@
 {
   "meta": {
-    "commit": "6cc81fe",
+    "commit": "bca6fb6",
     "dirty": false,
-    "date": "2026-12-01 10:55 UTC",
+    "date": "2026-12-01 11:25 UTC",
     "browser": "153.0.8010.12",
     "os": "linux 6.18.44-fc-v1045",
-    "secs": 62.907
+    "secs": 60.242
   },
   "seed": 20261117,
   "results": [
@@ -59,7 +59,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "3-minute match (L=180 s). Half time at 90.02 s of play = 45.01'. Clock moved in 0 of 563 steps with the ball out of play. Attacking directions 1/-1 → -1/1. First-half kick-off HAR, second-half kick-off NOR."
+      "evidence": "3-minute match (L=180 s). Half time at 90.02 s of play = 45.01'. Clock moved in 0 of 1035 steps with the ball out of play. Attacking directions 1/-1 → -1/1. First-half kick-off NOR, second-half kick-off HAR."
     },
     {
       "id": "VC-06",
@@ -70,7 +70,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Full time at 180.00 s of play (90'); full-time screen shown with 1–0 (expected 1–0) and \"Harbor City take the derby. Cards: HAR 0Y 0R · NOR 1Y 1R\". Player sent off before full time: true. After PLAY AGAIN: score 0-0, squads 11/11 (22 players), cards 0/0, red markers 0, state kickoff."
+      "evidence": "Full time at 180.00 s of play (90'); full-time screen shown with 1–0 (expected 1–0) and \"Harbor City take the derby. Cards: HAR 1Y 0R · NOR 1Y 1R\". Player sent off before full time: true. After PLAY AGAIN: score 0-0, squads 11/11 (22 players), cards 0/0, red markers 0, state kickoff."
     },
     {
       "id": "VC-07",
@@ -141,7 +141,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "From the front: 8/60 fouls (13.3%), 45 balls won. From behind: 36/60 fouls (60.0%), 17 balls won."
+      "evidence": "From the front: 6/60 fouls (10.0%), 46 balls won. From behind: 32/60 fouls (53.3%), 23 balls won."
     },
     {
       "id": "VC-14",
@@ -152,7 +152,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "#1: freekick to fouled team true, 0.00 from foul spot, nearest opponent 9.19 at the kick, taker pass ; #2: freekick to fouled team true, 0.00 from foul spot, nearest opponent 9.19 at the kick, taker pass ; #3: freekick to fouled team true, 0.00 from foul spot, nearest opponent 14.84 at the kick, taker pass ; #4: freekick to fouled team true, 0.00 from foul spot, nearest opponent 9.24 at the kick, taker pass ; #5: freekick to fouled team true, 0.00 from foul spot, nearest opponent 10.32 at the kick, taker pass ."
+      "evidence": "#1: freekick to fouled team true, 0.00 from foul spot, nearest opponent 9.15 at the kick, taker pass ; #2: freekick to fouled team true, 0.00 from foul spot, nearest opponent 9.19 at the kick, taker pass ; #3: freekick to fouled team true, 0.00 from foul spot, nearest opponent 11.27 at the kick, taker pass ; #4: freekick to fouled team true, 0.00 from foul spot, nearest opponent 14.48 at the kick, taker pass ; #5: freekick to fouled team true, 0.00 from foul spot, nearest opponent 10.32 at the kick, taker pass ."
     },
     {
       "id": "VC-15",
@@ -205,17 +205,17 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "aim z=-3: keeper 0.04 from the ball at the crossing, overshoot 0.00, goal; aim z=-2: keeper 0.26 from the ball at the crossing, overshoot 0.26, parried; aim z=-1: keeper 0.16 from the ball at the crossing, overshoot 0.00, parried; aim z=1: keeper 0.30 from the ball at the crossing, overshoot 0.00, parried; aim z=2: keeper 0.18 from the ball at the crossing, overshoot 0.36, caught; aim z=3: keeper 0.36 from the ball at the crossing, overshoot 0.36, parried. Shots at 24 from 18 out."
+      "evidence": "aim z=-3: keeper 0.04 from the ball at the crossing, overshoot 0.00, goal; aim z=-2: keeper 0.04 from the ball at the crossing, overshoot 0.00, goal; aim z=-1: keeper 0.06 from the ball at the crossing, overshoot 0.07, caught; aim z=1: keeper 0.06 from the ball at the crossing, overshoot 0.07, caught; aim z=2: keeper 0.28 from the ball at the crossing, overshoot 0.28, parried; aim z=3: keeper 0.93 from the ball at the crossing, overshoot 0.00, parried. Shots at 24 from 18 out."
     },
     {
       "id": "VC-20",
-      "title": "Receive assist",
+      "title": "Receiver chases the ball",
       "reqs": [
         "SWR-071"
       ],
       "method": "T",
       "pass": true,
-      "evidence": "No key held: control on receiver true, ball received true. Holding toward goal (along the pass): control on receiver true, ball received true. Holding sideways: control on receiver true, ball received true. Pass running across in front, user pushing away: assist cancelled true on the first frame and the player runs where the user pushes (target speed 6.5 in the pushed direction). After that the existing auto-switch may hand control to whoever is nearest the ball."
+      "evidence": "No key held: control on receiver true, ball received true. Holding toward goal (along the pass): control on receiver true, ball received true. Holding sideways: control on receiver true, ball received true. Pass running across in front while the user pushes away from it: the receiver still chases the ball (still receiving true, moving toward its line at 2.6 across the pitch) and gets it true. A computer receiver held up for 3.5 s after the pass (opponents held too, ball stopping in open space) still went after the ball and got it true after 5.4 s."
     },
     {
       "id": "VC-21",
@@ -235,7 +235,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Opponent 0.9 in front of the passer blocked 10 of 80 passes (12.5%)."
+      "evidence": "Opponent 0.9 in front of the passer blocked 13 of 80 passes (16.3%)."
     },
     {
       "id": "VC-23",
@@ -246,7 +246,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "From the front: 40 slides, ball won 38 (95.0%), fouls 2 (5.0%; 0 yellow, 1 red), carrier kept ball 0. From the side: 40 slides, ball won 36 (90.0%), fouls 4 (10.0%; 1 yellow, 0 red), carrier kept ball 0. From behind: 40 slides, ball won 0 (0.0%), fouls 40 (100.0%; 34 yellow, 5 red), carrier kept ball 0. Free slide: lasted 0.68 s, covered 3.14, recovery 0.40 s, second slide straight after: false. K while own team has the ball: slide false. K during an opponents' free kick: slide false."
+      "evidence": "From the front: 40 slides, ball won 37 (92.5%), fouls 3 (7.5%; 0 yellow, 0 red), carrier kept ball 0. From the side: 40 slides, ball won 39 (97.5%), fouls 1 (2.5%; 0 yellow, 0 red), carrier kept ball 0. From behind: 40 slides, ball won 0 (0.0%), fouls 40 (100.0%; 35 yellow, 4 red), carrier kept ball 0. Free slide: lasted 0.68 s, covered 3.14, recovery 0.40 s, second slide straight after: false. K while own team has the ball: slide false. K during an opponents' free kick: slide false."
     },
     {
       "id": "VC-24",
@@ -286,7 +286,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "P showed the pause screen true (\"Harbor City 0 – 0 Northvale · 0'\"); clock frozen for 1 s true. RESUME hid it true; the clock then advanced 2.33 s of play in 3 s of real time. Esc then \"Back to menu\" returned to the start menu true."
+      "evidence": "P showed the pause screen true (\"Harbor City 0 – 0 Northvale · 0'\"); clock frozen for 1 s true. RESUME hid it true; the clock then advanced 2.62 s of play in 3 s of real time. Esc then \"Back to menu\" returned to the start menu true."
     },
     {
       "id": "VC-28",
@@ -316,7 +316,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "3600 steps (60 s of match time) in 60 ms of CPU: 0.017 ms per step on the verification machine."
+      "evidence": "3600 steps (60 s of match time) in 55 ms of CPU: 0.015 ms per step on the verification machine."
     },
     {
       "id": "VC-31",
@@ -341,29 +341,29 @@
       "method": "A",
       "pass": true,
       "stats": {
-        "shots": 131,
-        "goals": 20,
-        "pass_gr": 705,
-        "recv_gr": 557,
-        "pass_lob": 655,
-        "recv_lob": 487,
+        "shots": 123,
+        "goals": 22,
+        "pass_gr": 720,
+        "recv_gr": 570,
+        "pass_lob": 664,
+        "recv_lob": 507,
         "upass_gr": 0,
         "urecv_gr": 0,
         "ulost_near": 0,
-        "slides": 49,
-        "through": 34,
-        "skills": 110,
-        "subs": 35,
-        "subsEarliest": 776.0950000001548,
+        "slides": 44,
+        "through": 31,
+        "skills": 97,
+        "subs": 32,
+        "subsEarliest": 743.2350000002108,
         "wasted": 0,
-        "ftSta": 6.919765402715896,
+        "ftSta": 7.0487769782969,
         "subsMaxTeam": 19,
-        "offs": 3,
-        "fouls": 25,
-        "yel": 9,
-        "reds": 0
+        "offs": 6,
+        "fouls": 35,
+        "yel": 16,
+        "reds": 2
       },
-      "evidence": "10 matches of 5 minutes, both teams computer-controlled. Shots 131, goals 20: conversion 15.3% (2.0 goals per match). Ground passes received 557/705 (79.0%). Lofted passes received 487/655 (74.4%). Per match: sliding tackles 4.9, offsides 0.3, fouls 2.5, yellow cards 0.9, red cards 0.00."
+      "evidence": "10 matches of 5 minutes, both teams computer-controlled. Shots 123, goals 22: conversion 17.9% (2.2 goals per match). Ground passes received 570/720 (79.2%). Lofted passes received 507/664 (76.4%). Per match: sliding tackles 4.4, offsides 0.6, fouls 3.5, yellow cards 1.6, red cards 0.20."
     },
     {
       "id": "VC-33",
@@ -374,29 +374,29 @@
       "method": "A",
       "pass": true,
       "stats": {
-        "shots": 16,
-        "goals": 3,
-        "pass_gr": 46,
-        "recv_gr": 39,
-        "pass_lob": 26,
-        "recv_lob": 17,
-        "upass_gr": 33,
-        "urecv_gr": 31,
+        "shots": 9,
+        "goals": 5,
+        "pass_gr": 32,
+        "recv_gr": 27,
+        "pass_lob": 12,
+        "recv_lob": 8,
+        "upass_gr": 16,
+        "urecv_gr": 14,
         "ulost_near": 0,
-        "slides": 1,
-        "through": 3,
-        "skills": 1,
+        "slides": 0,
+        "through": 8,
+        "skills": 3,
         "subs": 0,
         "subsEarliest": 594,
         "wasted": 0,
-        "ftSta": 5.779688569207041,
+        "ftSta": 5.999881505882596,
         "subsMaxTeam": 0,
         "offs": 0,
-        "fouls": 3,
-        "yel": 1,
+        "fouls": 1,
+        "yel": 0,
         "reds": 0
       },
-      "evidence": "6 matches of 5 minutes as Harbor City. The scripted user dribbles toward goal, passes with J every 0.7–1.7 s and keeps holding the forward key for 0.5 s after each pass. User ground passes received 31/33 (93.9%); 0 lost by the receiver within 1.5 of the ball, the rest intercepted on the way."
+      "evidence": "6 matches of 5 minutes as Harbor City. The scripted user dribbles toward goal, passes with J every 0.7–1.7 s and keeps holding the forward key for 0.5 s after each pass. User ground passes received 14/16 (87.5%); 0 lost by the receiver within 1.5 of the ball, the rest intercepted on the way."
     },
     {
       "id": "VC-34",
@@ -428,7 +428,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "14 matchdays of 4 matches with all 8 clubs each time: true; 56 distinct home-and-away pairings (8 × 7 = 56). Event order LLLC0LLLLC1LLLLC2LLL (L league, C0–C2 cup rounds). After 13 simulated matchdays: every club has 13 played with W+D+L = 13, goals for = goals against overall, table sorted by points, goal difference, goals: true. Cup: quarter-finals 4, semi-finals 2, final 1, winner set, every winner consistent with score or penalties: true (2 ties went to penalties). Final matchday led to the end-of-season screen true; history has 1 season; now season 2."
+      "evidence": "14 matchdays of 4 matches with all 8 clubs each time: true; 56 distinct home-and-away pairings (8 × 7 = 56). Event order LLLC0LLLLC1LLLLC2LLL (L league, C0–C2 cup rounds). After 13 simulated matchdays: every club has 13 played with W+D+L = 13, goals for = goals against overall, table sorted by points, goal difference, goals: true. Cup: quarter-finals 4, semi-finals 2, final 1, winner set, every winner consistent with score or penalties: true (3 ties went to penalties). Final matchday led to the end-of-season screen true; history has 1 season; now season 2."
     },
     {
       "id": "VC-37",
@@ -460,7 +460,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "W (away, 3 scored): Win bonus +150, Goals scored (3) +45; total 195, coins +195. D (home, 2 scored): Draw bonus +70, Goals scored (2) +30, Gate receipts, 1,605 fans +40; total 140, coins +140. L (away, 0 scored): Appearance fee +30, Goals scored (0) +0; total 30, coins +30."
+      "evidence": "W (away, 3 scored): Win bonus +150, Goals scored (3) +45; total 195, coins +195. D (home, 2 scored): Draw bonus +70, Goals scored (2) +30, Gate receipts, 1,267 fans +32; total 132, coins +132. L (away, 0 scored): Appearance fee +30, Goals scored (0) +0; total 30, coins +30."
     },
     {
       "id": "VC-40",
@@ -481,7 +481,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Squad of 18: attributes 15–99, overall = position-weighted sum, potential ≥ overall, names, ages and numbers present: true; shirt numbers unique true. Rated 90 v 50 for pace, run speed 7.31 v 6.21 m/s. Passing 95 v 40: mean sideways miss over 25 m 0.12 v 0.59 m. Shooting 95 v 40: share of shots from 20 m on target 0.95 v 0.78. Defending 95 v 35 against a 70 dribbler: standing tackles won 0.93 v 0.55. Goalkeeping 95 v 40: shots saved or parried 0.93 v 0.08. Stamina 95 v 40: stamina used in 5 s of sprinting 0.017 v 0.027."
+      "evidence": "Squad of 18: attributes 15–99, overall = position-weighted sum, potential ≥ overall, names, ages and numbers present: true; shirt numbers unique true. Rated 90 v 50 for pace, run speed 7.31 v 6.21 m/s. Passing 95 v 40: mean sideways miss over 25 m 0.12 v 0.61 m. Shooting 95 v 40: share of shots from 20 m on target 0.92 v 0.75. Defending 95 v 35 against a 70 dribbler: standing tackles won 0.88 v 0.55. Goalkeeping 95 v 40: shots saved or parried 0.94 v 0.09. Stamina 95 v 40: stamina used in 5 s of sprinting 0.019 v 0.030."
     },
     {
       "id": "VC-42",
@@ -501,7 +501,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Market lists 19 players, priced by rating and age true. With 0 coins every paid player's Buy is disabled true. Buying the first player for 165 coins took the coins and added him to the squad and line-up true. At 25 players Buy is disabled true. Selling returned 60% of value (78 coins) and removed him true. At 16 players every Sell is disabled and the eleven is still complete true. After one match the market had new players true."
+      "evidence": "Market lists 19 players, priced by rating and age true. With 0 coins every paid player's Buy is disabled true. Buying the first player for 275 coins took the coins and added him to the squad and line-up true. At 25 players Buy is disabled true. Selling returned 60% of value (60 coins) and removed him true. At 16 players every Sell is disabled and the eleven is still complete true. After one match the market had new players true."
     },
     {
       "id": "VC-44",
@@ -511,7 +511,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Across 12 simulated matches, 1 starters improved their overall rating. At the end of the season every remaining player is a year older true; three 20-year-olds with room to grow all improved true; three 32-year-olds all declined true; 2 of five 36-year-olds retired; 2 17-year-old youth players joined, leaving 18 players. The season report lists the retirements and youth players true, and the new line-up is complete with a keeper in goal true."
+      "evidence": "Across 12 simulated matches, 3 starters improved their overall rating. At the end of the season every remaining player is a year older true; three 20-year-olds with room to grow all improved true; three 32-year-olds all declined true; 2 of five 36-year-olds retired; 2 17-year-old youth players joined, leaving 18 players. The season report lists the retirements and youth players true, and the new line-up is complete with a keeper in goal true."
     },
     {
       "id": "VC-45",
@@ -531,7 +531,7 @@
       ],
       "method": "T, A",
       "pass": true,
-      "evidence": "20 trials: I played 20 passes, 20 flagged as through balls to the runner; 20 sent into space at least 2 ahead of him; 20 reached him. Computer teams played 34 through balls in 10 simulated matches (3.4 per match)."
+      "evidence": "20 trials: I played 20 passes, 20 flagged as through balls to the runner; 20 sent into space at least 2 ahead of him; 20 reached him. Computer teams played 31 through balls in 10 simulated matches (3.1 per match)."
     },
     {
       "id": "VC-47",
@@ -541,7 +541,7 @@
       ],
       "method": "T, A",
       "pass": true,
-      "evidence": "A defender kept on the ball for 0.35 s took it 28 times in 80 trials without a skill move and 0 times in 79 trials where the move started (1 did not start because control had not passed to the dribbler). Pressing O started a 0.38 s move with a 1.28 s cooldown, cost 0.030 stamina and carried the player 2.3 with the ball (still his: true); pressing again at once did nothing true. Computer dribblers made 110 skill moves in 10 matches (11.0 per match)."
+      "evidence": "A defender kept on the ball for 0.35 s took it 25 times in 80 trials without a skill move and 0 times in 80 trials where the move started (0 did not start because control had not passed to the dribbler). Pressing O started a 0.38 s move with a 1.28 s cooldown, cost 0.030 stamina and carried the player 2.3 with the ball (still his: true); pressing again at once did nothing true. Computer dribblers made 97 skill moves in 10 matches (9.7 per match)."
     },
     {
       "id": "VC-48",
@@ -551,7 +551,7 @@
       ],
       "method": "T, A",
       "pass": true,
-      "evidence": "5 s of sprinting used 0.024 stamina; 5 s of running 0.015. Standing still for 5 s recovered 0.005. Running speed at 20% stamina is 89% of a fresh player's. Half time took every player from 0.50 to at least 0.65. Average outfield stamina at full time over 10 simulated matches: 0.69."
+      "evidence": "5 s of sprinting used 0.024 stamina; 5 s of running 0.015. Standing still for 5 s recovered 0.006. Running speed at 20% stamina is 89% of a fresh player's. Half time took every player from 0.50 to at least 0.65. Average outfield stamina at full time over 10 simulated matches: 0.70."
     },
     {
       "id": "VC-49",
@@ -561,7 +561,7 @@
       ],
       "method": "T, A",
       "pass": true,
-      "evidence": "Pause menu shows Substitutions true; it opens the panel true. Swapping a tired player for the first substitute put the new player on with full stamina true; 1 used, 4 left on the bench; announced \"HAR SUBSTITUTION · ON M. Holm · OFF Z. Bonnet\". After 5 substitutions every button is disabled true. Done returns to the pause menu true; in Watch mode the button is hidden true. Computer teams made 35 substitutions in 10 matches, at most 3 per team per match, the earliest at 57.0'."
+      "evidence": "Pause menu shows Substitutions true; it opens the panel true. Swapping a tired player for the first substitute put the new player on with full stamina true; 1 used, 4 left on the bench; announced \"HAR SUBSTITUTION · ON M. Holm · OFF Z. Bonnet\". After 5 substitutions every button is disabled true. Done returns to the pause menu true; in Watch mode the button is hidden true. Computer teams made 32 substitutions in 10 matches, at most 3 per team per match, the earliest at 63.6'."
     },
     {
       "id": "VC-50",
@@ -571,7 +571,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "Tag shown true reading \"10 DIALLO\" (expected \"10 DIALLO\"), on screen true; stamina bar 42% for stamina 0.42. Hidden in Watch mode true."
+      "evidence": "Tag shown true reading \"9 FERRO\" (expected \"9 FERRO\"), on screen true; stamina bar 42% for stamina 0.42. Hidden in Watch mode true."
     },
     {
       "id": "VC-51",
@@ -591,7 +591,7 @@
       ],
       "method": "T",
       "pass": true,
-      "evidence": "The referee figure is in the scene true and is not one of the 22 players true; kit #d4f531, colour distance from both teams' shirts at least 197. Over 240 samples (60 s of play) he stayed on or beside the pitch true, never closer than 1.21 to a player, kept a median 19.6 from the ball (90th percentile 32.3) and covered 316."
+      "evidence": "The referee figure is in the scene true and is not one of the 22 players true; kit #d4f531, colour distance from both teams' shirts at least 197. Over 240 samples (60 s of play) he stayed on or beside the pitch true, never closer than 0.90 to a player, kept a median 14.2 from the ball (90th percentile 29.9) and covered 305."
     },
     {
       "id": "VC-53",
@@ -601,7 +601,7 @@
       ],
       "method": "T, A",
       "pass": true,
-      "evidence": "Untaken throw-in by the user: the badge over the referee read 1, 2, 3, 4, 5 a second apart with his arm raised (rotation -2.90); after 4.92 s the throw-in was given to the other side at the same spot (Δx 0.01, Δz 0.05) with \"TOO SLOW5 COUNTS UP · THROW-IN · NORTHVALE\", and the badge was then hidden true. A throw-in taken at about 3 s: passed true, count stopped true, play went on true. A goal kick held by the keeper: after 5.00 s a corner to the attacking side true from the corner arc (52.10, 33.60). No count while the user held kickoff and freekick for 6.7 s: true. Computer takers ran out of time 0 times in 10 simulated matches."
+      "evidence": "Untaken throw-in by the user: the badge over the referee counted down 5, 4, 3, 2, 1 a second apart with his arm raised (rotation -2.90); after 4.92 s it showed 0 true and the throw-in was given to the other side at the same spot (Δx 0.03, Δz 0.11) with \"TOO SLOW5 COUNTS UP · THROW-IN · NORTHVALE\"; 1.5 s later the 0 had cleared true. A throw-in taken at about 3 s: passed true, count stopped true, play went on true. A goal kick held by the keeper: after 5.00 s a corner to the attacking side true from the corner arc (52.10, 33.60). No count while the user held kickoff and freekick for 6.7 s: true. Computer takers ran out of time 0 times in 10 simulated matches."
     }
   ],
   "pageErrors": []
