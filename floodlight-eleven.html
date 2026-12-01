@@ -545,7 +545,7 @@ cardMesh.visible=false;scene.add(cardMesh);
 const referee={x:-4,z:-12,vx:0,vz:0,fa:0,phase:0,mesh:makePlayerMesh({shirt:0xd4f531,shorts:0x111418,socks:0x111418,gk:0xd4f531},false)};
 referee.mesh.mats.skin.color.setHex(SKIN[2]);referee.mesh.mats.hair.color.setHex(HAIR[4]);
 // the referee's count at throw-ins and goal kicks: five seconds to put the ball in play
-const rc={on:false,t:0,type:null,team:null,taker:null,x:0,z:0};
+const rc={on:false,t:0,type:null,team:null,taker:null,x:0,z:0,zeroT:0};
 const cardFx={p:null,t:0};
 
 // marker for controlled player
@@ -834,6 +834,7 @@ function offsideLine(t){ // furthest x (in t's attacking direction) a player of 
   return Math.max(xs.length>1?xs[1]:0,ball.x*t.dir,0);
 }
 function kick(p,vx,vy,vz,loud){
+  for(const o of all)o.receiving=0; // a new kick replaces any earlier pass target
   const exempt=ball.lock==='throw'||ball.lock==='corner'||ball.gkick;
   ball.owner=null;ball.vx=vx;ball.vy=vy;ball.vz=vz;ball.kickId++;ball.lastTouch=p.team;ball.lock=null;ball.gkick=false;sp=null;lastKickerRef=p;
   ball.fresh=0.16;ball.blockable=rnd()<0.2; // a nearby opponent only sometimes blocks the kick at source
@@ -1132,10 +1133,8 @@ function computeChasers(){
 
 // ---------- human ----------
 const shootBtn=document.querySelector('#tbtns [data-k="shoot"]');
-function receiveAssist(p,iv,sprint){ // the pass target runs onto the ball unless the player pulls clearly away
-  const rs=sprint?8.1:7,ip=intercept(p,rs),dx=ip.x-p.x,dz=ip.z-p.z,d=hyp(dx,dz);
-  const bs=hyp(ball.vx,ball.vz)||1,along=(iv.x*ball.vx+iv.z*ball.vz)/bs; // pushing along the ball's path means running onto it
-  if((iv.x||iv.z)&&d>0.5&&(iv.x*dx+iv.z*dz)/d<-0.5&&along<0.3){p.receiving=0;return false;}
+function receiveAssist(p,iv,sprint){ // the pass target always runs onto the ball (sprinting if the user holds sprint)
+  const rs=sprint?8.1:7,ip=intercept(p,rs);
   moveTo(p,ip.x,ip.z,rs,0.4);return true;
 }
 function canShoot(){return !ball.lock||ball.lock==='freekick'||ball.lock==='penalty'||ball.lock==='kickoff';}
@@ -1218,7 +1217,7 @@ function updatePlayers(dt){
     if(!attract&&(state==='play'||state==='restart')){ // stamina: running drains it, walking recovers it; scaled to the match length
       const v=hyp(p.vx,p.vz),k=300/matchLen*(p.role==='GK'?0.4:1);
       if(v>2)p.sta-=dt*k*STA_DRAIN*(v/7)*(v/7)*(1.35-0.7*p.st.phy);else p.sta+=dt*k*STA_REC;p.sta=clamp(p.sta,0,1);}
-    p.diveT=Math.max(0,p.diveT-dt);p.diveCD=Math.max(0,p.diveCD-dt);p.holdT=Math.max(0,p.holdT-dt);p.receiving=Math.max(0,p.receiving-dt);
+    p.diveT=Math.max(0,p.diveT-dt);p.diveCD=Math.max(0,p.diveCD-dt);p.holdT=Math.max(0,p.holdT-dt);
     p.roffT-=dt;if(p.roffT<=0){p.roffT=2+rnd()*3;p.roff.x=(rnd()*2-1)*4;p.roff.z=(rnd()*2-1)*5;}
     p.x=clamp(p.x,-HL-3,HL+3);p.z=clamp(p.z,-HW-3,HW+3);
   }
@@ -1304,7 +1303,7 @@ function checkPossession(dt){
   if(best.offKick===ball.kickId&&ball.lastTouch===best.team&&best!==lastKickerRef){offside(best);return;}
   if(speed>24&&ball.y>0.6){ball.vx*=-0.3;ball.vz=(rnd()*2-1)*6;ball.vy=Math.abs(ball.vy)*0.4+1;ball.kickId++;ball.lastTouch=best.team;best.cool=0.4;sfx.kick(0.3);return;}
   ball.owner=best;ball.lastTouch=best.team;best.decideT=0.15+rnd()*0.2;
-  for(const o of all)if(o.team===best.team)o.receiving=0;
+  for(const o of all)o.receiving=0;
   sfx.kick(0.12);
 }
 const FOUL_RATE=0.25;
@@ -1413,6 +1412,7 @@ function step(dt){
   else{ui.power.hidden=true;act.pass=act.lob=act.sw=act.slide=act.thru=act.skill=false;act.charging=false;act.charge=0;}
   updatePlayers(dt);updateReferee(dt);
   if(rc.on){if(state!=='play'||ball.owner!==rc.taker)rc.on=false;else{rc.t+=dt;if(rc.t>=5)timeWasted();}}
+  if(rc.zeroT>0)rc.zeroT=Math.max(0,rc.zeroT-dt);
   for(let i=0;i<2;i++){updateBall(dt/2);checkPossession(dt/2);checkOut();if(state!=='play'&&state!=='goal')break;}
 }
 // ---------- referee ----------
@@ -1436,7 +1436,7 @@ function updateReferee(dt){
   let da=tf-r.fa;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;r.fa+=clamp(da,-8*dt,8*dt);
 }
 function timeWasted(){ // five counts are up: the restart goes to the other side
-  const r={...rc},opp=r.team.opp;rc.on=false;emit('wasted',{team:r.team,type:r.type});
+  const r={...rc},opp=r.team.opp;rc.on=false;rc.zeroT=1.2;emit('wasted',{team:r.team,type:r.type}); // the badge shows 0 for a moment
   if(r.type==='throw')startRestart('throw',opp,r.x,r.z,{wasted:true});
   else startRestart('corner',opp,sgn(r.x)*(HL-0.4),sgn(r.z||1)*(HW-0.4),{wasted:true});
 }
@@ -1511,8 +1511,8 @@ function updateHUD(){
     if(p===ctrl&&humanTeam){rctx.strokeStyle='#ffd34d';rctx.lineWidth=2.5;rctx.stroke();}}
   rctx.fillStyle='#fff';rctx.beginPath();rctx.arc(mx(ball.x),mz(ball.z),4,0,Math.PI*2);rctx.fill();
   updateNameTag();
-  {const el=$('refCount'),show=rc.on&&!attract;el.hidden=!show;if(show){_v3.set(referee.x,2.6,referee.z).project(camera);
-    el.style.transform=`translate(${((_v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-_v3.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const n=String(Math.min(5,Math.floor(rc.t)+1));if(el.textContent!==n)el.textContent=n;}}
+  {const el=$('refCount'),show=(rc.on||rc.zeroT>0)&&!attract;el.hidden=!show;if(show){_v3.set(referee.x,2.6,referee.z).project(camera);
+    el.style.transform=`translate(${((_v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-_v3.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`;const n=rc.on?String(Math.max(1,5-Math.floor(rc.t))):'0';if(el.textContent!==n)el.textContent=n;}}
 }
 
 // ---------- career mode ----------

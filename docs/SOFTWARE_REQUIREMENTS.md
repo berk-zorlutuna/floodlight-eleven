@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SWR — Software Requirements Specification |
 | Software | `floodlight-eleven.html` |
-| Version | 1.2 |
+| Version | 1.3 (count runs 5 to 0; the receiver always chases) |
 | Parent | [System Requirements](SYSTEM_REQUIREMENTS.md) |
 | Verified by | [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
@@ -148,7 +148,7 @@ Parent: SYS-14 · Method: A · Case: VC-32
 
 Parent: SYS-13 · Method: T · Case: VC-21
 
-**SWR-071 — Receive assist.** When the user's team passes, control shall switch to the intended receiver, who shall move to intercept the ball automatically. The assist shall stay on while the user holds no direction, holds a direction toward the ball, or holds one along the ball's path. It shall turn off only when the user pushes away from the ball and across its path.
+**SWR-071 — Receiver chases the ball.** When a pass or through ball is played, the intended receiver shall always chase the ball to intercept it, whatever direction the user holds; holding sprint makes him sprint. He keeps chasing with no time limit until a player gains possession, the ball is kicked again, or play stops. If the pass is to the user's team, control switches to the receiver. This applies to computer receivers too.
 Parent: SYS-14 · Method: T · Case: VC-20
 
 **SWR-072 — Blocks at source.** For the first 0.16 s after a kick, an opponent shall be able to take the ball in only about 20% of kicks. Over repeated trials, an opponent 0.9 in front of the passer shall block no more than 35% of passes, and some blocks shall occur.
@@ -369,7 +369,7 @@ Parent: SYS-24 · Method: T · Cases: VC-45, VC-38
 
 ### 2.13 Match depth
 
-**SWR-140 — Through ball.** I (touch: THRU) shall play a ground pass into the space 5–12 ahead of the team-mate who best fits the held direction, never deeper than 7 from the goal line. The receiver runs onto it with the receive assist. Computer teams shall also play through balls to forwards on the last defender's shoulder: at least 1 per match on average across simulated matches.
+**SWR-140 — Through ball.** I (touch: THRU) shall play a ground pass into the space 5–12 ahead of the team-mate who best fits the held direction, never deeper than 7 from the goal line. The receiver chases it (SWR-071). Computer teams shall also play through balls to forwards on the last defender's shoulder: at least 1 per match on average across simulated matches.
 Parent: SYS-13 · Method: T, A · Case: VC-46
 
 **SWR-141 — Skill move.** O (touch: SKILL) with the ball shall start a 0.4 s turn that carries the player and ball about 3 sideways and forwards. During the move:
@@ -408,9 +408,9 @@ Parent: SYS-25 · Method: T · Case: VC-50
 
 Parent: SYS-26 · Method: T · Case: VC-52
 
-**SWR-151 — Referee's count.** When a throw-in or goal kick is handed to its taker, the referee raises his arm and counts from 1 to 5, one count a second. His arm chops down on each count, and the count is shown in a badge above his head.
+**SWR-151 — Referee's count.** When a throw-in or goal kick is handed to its taker, the referee raises his arm and counts down 5, 4, 3, 2, 1, one count a second. His arm chops down on each count, and the count is shown in a badge above his head. When the count reaches 0 the badge shows 0 for a moment.
 - If the ball is played before the count ends, play goes on.
-- If the taker still has the ball after 5 s, the other team gets the restart, announced as TOO SLOW: a throw-in from the same spot, or a corner kick instead of a goal kick.
+- If the taker still has the ball at 0, that is after 5 s, the other team gets the restart, announced as TOO SLOW: a throw-in from the same spot, or a corner kick instead of a goal kick.
 - There is no count at free kicks, corner kicks, penalties or kick-offs.
 - Computer takers shall never run out of time in simulated matches.
 

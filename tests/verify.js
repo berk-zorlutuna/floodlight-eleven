@@ -255,17 +255,20 @@ function cases(pg) {
       const ok = r.every(o => o.gap <= 1.9 && o.over <= 1.0);
       return { pass: ok, evidence: r.map(o => `aim z=${o.zt}: keeper ${o.gap.toFixed(2)} from the ball at the crossing, overshoot ${o.over.toFixed(2)}, ${o.outcome}`).join('; ') + '. Shots at 24 from 18 out.' };
     } },
-    { id: 'VC-20', title: 'Receive assist', reqs: ['SWR-071'], method: 'T', async run() {
+    { id: 'VC-20', title: 'Receiver chases the ball', reqs: ['SWR-071'], method: 'T', async run() {
       const r = await ev(() => { const fe = window.__fe; T.start(0); const A = fe.teams[0], d = A.dir; const goalKey = d > 0 ? 'KeyD' : 'KeyA';
         const run = (rx, rz, key, divert) => { T.toPlay(); T.reset(); const P = A.players[6], R = A.players[9]; T.park([P, R]); P.x = 0; P.z = 0; T.face(P, d, 0); R.x = d * rx; R.z = rz; T.give(P); T.step(1);
           fe.passTo(P, R, false); if (divert) { const b = fe.ball, tx = d * divert - b.x, tz = -b.z, m = Math.hypot(tx, tz); b.vx = tx / m * 18; b.vz = tz / m * 18; }
-          if (key) T.key(key, true); if (divert) { T.step(1); const o = { recv: R.receiving, dvz: R.dvz, ctrl: fe.ctrl === R }; T.key(key, false); return o; }
+          if (key) T.key(key, true); if (divert) { T.step(10); const o = { recv: R.receiving, dvz: R.dvz, ctrl: fe.ctrl === R }; T.until(() => fe.ball.owner || fe.state !== 'play', 300); o.got = fe.ball.owner === R; T.key(key, false); return o; }
           T.until(() => fe.ball.owner || fe.state !== 'play', 300); if (key) T.key(key, false);
           return { ctrl: fe.ctrl === R, got: fe.ball.owner === R, recv: R.receiving }; };
-        return { noKey: run(14, 8, null), holdForward: run(14, 8, goalKey), holdSide: run(14, 8, 'KeyS'), pullAway: run(10, 6, 'KeyS', 12) }; });
-      const ok = ['noKey', 'holdForward', 'holdSide'].every(k => r[k].ctrl && r[k].got) && r.pullAway.recv === 0 && r.pullAway.ctrl && r.pullAway.dvz > 6;
+        const o = { noKey: run(14, 8, null), holdForward: run(14, 8, goalKey), holdSide: run(14, 8, 'KeyS'), pullAway: run(10, 6, 'KeyS', 12) };
+        // a computer receiver held up for 3.5 s still goes after the ball (no time limit)
+        T.start(-1); T.toPlay(); T.reset(); const P2 = fe.teams[0].players[6], R2 = fe.teams[0].players[9]; T.park([P2, R2]); P2.x = 0; P2.z = 0; T.face(P2, d, 0); R2.x = d * 20; R2.z = 10; T.give(P2); fe.passTo(P2, R2, false); { const b = fe.ball, tx = d * 14 - b.x, tz = -b.z, m = Math.hypot(tx, tz); b.vx = tx / m * 9; b.vz = tz / m * 9; } R2.stun = 3.5; fe.teams[1].players.forEach(o => o.stun = 3.5);
+        let n = 0; T.until(() => { n++; return fe.ball.owner || fe.state !== 'play'; }, 900); o.late = { got: fe.ball.owner === R2, secs: n / 60 }; return o; });
+      const ok = ['noKey', 'holdForward', 'holdSide'].every(k => r[k].ctrl && r[k].got) && r.pullAway.recv > 0 && r.pullAway.ctrl && r.pullAway.dvz < -0.5 && r.pullAway.got && r.late.got && r.late.secs > 3.5;
       const f = o => `control on receiver ${o.ctrl}, ball received ${o.got}`;
-      return { pass: ok, evidence: `No key held: ${f(r.noKey)}. Holding toward goal (along the pass): ${f(r.holdForward)}. Holding sideways: ${f(r.holdSide)}. Pass running across in front, user pushing away: assist cancelled ${r.pullAway.recv === 0} on the first frame and the player runs where the user pushes (target speed ${r.pullAway.dvz.toFixed(1)} in the pushed direction). After that the existing auto-switch may hand control to whoever is nearest the ball.` };
+      return { pass: ok, evidence: `No key held: ${f(r.noKey)}. Holding toward goal (along the pass): ${f(r.holdForward)}. Holding sideways: ${f(r.holdSide)}. Pass running across in front while the user pushes away from it: the receiver still chases the ball (still receiving ${r.pullAway.recv > 0}, moving toward its line at ${(-r.pullAway.dvz).toFixed(1)} across the pitch) and gets it ${r.pullAway.got}. A computer receiver held up for 3.5 s after the pass (opponents held too, ball stopping in open space) still went after the ball and got it ${r.late.got} after ${r.late.secs.toFixed(1)} s.` };
     } },
     { id: 'VC-21', title: 'Pass assist avoids blocked lanes; lofted pass', reqs: ['SWR-070'], method: 'T', async run() {
       const r = await ev(() => { const fe = window.__fe; T.start(0); const A = fe.teams[0], B = fe.teams[1], d = A.dir; const goalKey = d > 0 ? 'KeyD' : 'KeyA';
@@ -714,7 +717,8 @@ function refCases(pg) {
         const throwFor = () => { T.start(0); T.toPlay(); T.press('KeyJ'); T.step(60); T.toPlay(); T.reset(); T.park([]); const A = fe.teams[0]; T.loose({ x: 10, z: HW - 0.5, y: 0.2, vz: 8, lastTouch: A.opp }); T.until(() => fe.state === 'restart', 120); T.until(() => fe.state === 'play' && fe.rc.on, 600); return { x: fe.ball.x, z: fe.ball.z, taker: fe.ball.owner }; };
         // untaken throw-in: count 1..5 with the arm up, then the throw goes to the other side
         let t = throwFor(); const seen = [], arm = []; let k = 0; while (fe.state === 'play' && k < 400) { T.step(1); k++; if (k % 60 === 30) { fe.sim(1); seen.push(q('#refCount').textContent); arm.push(R.mesh.arms[1].rotation.x); fe.ball.owner === t.taker || 0; } }
-        o.lapse = { seen: seen.join(''), arm: Math.max(...arm), secs: k / 60, type: fe.restart && fe.restart.type, team: fe.restart && fe.restart.team.short, mine: fe.teams[0].short, x: fe.ball.x, z: fe.ball.z, x0: t.x, z0: t.z, banner: T.banner(), badge: (fe.sim(1), q('#refCount').hidden) };
+        fe.sim(1); const zero = !q('#refCount').hidden && q('#refCount').textContent === '0'; T.step(90); fe.sim(1);
+        o.lapse = { seen: seen.join(''), arm: Math.max(...arm), secs: k / 60, type: fe.restart && fe.restart.type, team: fe.restart && fe.restart.team.short, mine: fe.teams[0].short, x: fe.ball.x, z: fe.ball.z, x0: t.x, z0: t.z, banner: T.banner(), zero, badge: q('#refCount').hidden || q('#refCount').textContent !== '0' };
         // taken in time: no penalty
         t = throwFor(); T.step(170); const e0 = T.ev.length; T.press('KeyJ'); T.step(2); o.inTime = { passed: T.ev.slice(e0).some(e => e.k === 'pass'), counting: fe.rc.on, state: fe.state };
         // goal kick held by the keeper: a corner to the other side
@@ -728,10 +732,10 @@ function refCases(pg) {
         if (fe.ball.owner && fe.ball.owner.team === A) other.push([fe.ball.lock, hold()]);
         o.other = other; return o; });
       const ai = aiStats; const L = r.lapse, g = r.gk;
-      const ok = L.seen === '12345' && L.arm < -1.5 && L.secs <= 5.1 && L.type === 'throw' && L.team !== L.mine && Math.abs(L.x - L.x0) < 0.6 && Math.abs(L.z - L.z0) < 0.6 && /TOO SLOW/.test(L.banner) && L.badge
+      const ok = L.seen === '54321' && L.zero && L.arm < -1.5 && L.secs <= 5.1 && L.type === 'throw' && L.team !== L.mine && Math.abs(L.x - L.x0) < 0.6 && Math.abs(L.z - L.z0) < 0.6 && /TOO SLOW/.test(L.banner) && L.badge
         && r.inTime.passed && !r.inTime.counting && r.inTime.state === 'play' && g.secs <= 5.1 && g.type === 'corner' && g.team && Math.abs(Math.abs(g.x) - (g.HL - 0.4)) < 0.01 && Math.abs(Math.abs(g.z) - (g.HW - 0.4)) < 0.01
         && r.other.length >= 2 && r.other.every(x => !x[1]) && ai && ai.wasted === 0;
-      return { pass: !!ok, evidence: `Untaken throw-in by the user: the badge over the referee read ${L.seen.split('').join(', ')} a second apart with his arm raised (rotation ${L.arm.toFixed(2)}); after ${L.secs.toFixed(2)} s the throw-in was given to the other side at the same spot (Δx ${Math.abs(L.x - L.x0).toFixed(2)}, Δz ${Math.abs(L.z - L.z0).toFixed(2)}) with "${L.banner}", and the badge was then hidden ${L.badge}. A throw-in taken at about 3 s: passed ${r.inTime.passed}, count stopped ${!r.inTime.counting}, play went on ${r.inTime.state === 'play'}. A goal kick held by the keeper: after ${g.secs.toFixed(2)} s a ${g.type} to the attacking side ${g.team} from the corner arc (${g.x.toFixed(2)}, ${g.z.toFixed(2)}). No count while the user held ${r.other.map(x => x[0]).join(' and ')} for 6.7 s: ${r.other.every(x => !x[1])}. Computer takers ran out of time ${ai ? ai.wasted : 'n/a'} times in ${ai ? ai.N : 0} simulated matches.` };
+      return { pass: !!ok, evidence: `Untaken throw-in by the user: the badge over the referee counted down ${L.seen.split('').join(', ')} a second apart with his arm raised (rotation ${L.arm.toFixed(2)}); after ${L.secs.toFixed(2)} s it showed 0 ${L.zero} and the throw-in was given to the other side at the same spot (Δx ${Math.abs(L.x - L.x0).toFixed(2)}, Δz ${Math.abs(L.z - L.z0).toFixed(2)}) with "${L.banner}"; 1.5 s later the 0 had cleared ${L.badge}. A throw-in taken at about 3 s: passed ${r.inTime.passed}, count stopped ${!r.inTime.counting}, play went on ${r.inTime.state === 'play'}. A goal kick held by the keeper: after ${g.secs.toFixed(2)} s a ${g.type} to the attacking side ${g.team} from the corner arc (${g.x.toFixed(2)}, ${g.z.toFixed(2)}). No count while the user held ${r.other.map(x => x[0]).join(' and ')} for 6.7 s: ${r.other.every(x => !x[1])}. Computer takers ran out of time ${ai ? ai.wasted : 'n/a'} times in ${ai ? ai.N : 0} simulated matches.` };
     } },
   ];
 }

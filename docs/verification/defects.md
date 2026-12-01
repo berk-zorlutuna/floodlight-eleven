@@ -33,3 +33,7 @@ Found while verifying the new features, and corrected before this run:
 | --- | --- | --- | --- |
 | VC-51 | At a held kick-off, J with no direction kicked the ball forward to nobody, because every team-mate is behind the taker. | Software defect | A kick-off pass with no team-mate in the held direction now goes to the nearest team-mate. |
 | VC-28 | The audio case waited for kick sounds without taking the user's kick-off, which now waits for the user. | Test error | The case now presses J after kick-off. |
+
+### Version 1.3 (count from five down to zero; receiver always chases)
+
+Requirement changes, not defects: SWR-071 (the receiver always chases, with no cancel and no time limit) and SWR-151 (the count runs 5 to 0). VC-20 and VC-53 were rewritten to match. While adjusting them, two test set-ups needed correcting: the delayed-receiver check let the ball roll to a parked opponent, and the count check did not allow for the new count at the other team's throw-in.

@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | Software Verification Cases |
 | Software | `floodlight-eleven.html` |
-| Version | 1.2 |
+| Version | 1.3 |
 | Verifies | [Software Requirements](SOFTWARE_REQUIREMENTS.md) |
 | Results | [Verification Results](VERIFICATION_RESULTS.md) |
 | Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-53. |
@@ -216,17 +216,18 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 - **Procedure:** Six shots at 24 from 18 m, aimed at z = −3, −2, −1, 1, 2 and 3 at the goal line, with only the keeper in place. Record the keeper's side-to-side position each frame, his distance from the ball when it passes him, and how far he goes past the ball's line.
 - **Pass if:** for every shot the keeper is within 1.9 when the ball passes him and never goes more than 1.0 past the ball's line. Saves and goals are recorded but are not criteria.
 
-### VC-20 — Receive assist
+### VC-20 — Receiver chases the ball
 - **Requirements:** SWR-071 · **Method:** T
 - **Procedure:** Play as Harbor City. No. 6 passes with the game's own pass function to No. 9, 14 ahead and 8 to the side. Run it three times:
   1. no key held
   2. the forward key held throughout
   3. a sideways key held throughout
 
-  Then divert a pass so the ball runs across in front of the receiver, while the user pushes away from it.
+  Then divert a pass so the ball runs across in front of the receiver, while the user pushes away from it. Finally, in a computer match, hold up the receiver (and the opponents) for 3.5 s after a pass, longer than any earlier time limit, while the ball rolls into open space.
 - **Pass if:**
   - in the first three runs, control switches to the receiver and he gets the ball
-  - in the diverted run, on the first frame the assist is cancelled and the player is driven in the pushed direction at running speed
+  - in the diverted run the receiver keeps chasing the ball despite the user's push, and gets it
+  - the held-up computer receiver still goes after the ball and gets it, more than 3.5 s after the pass
 
 ### VC-21 — Pass assist avoids blocked lanes; lofted pass
 - **Requirements:** SWR-070 · **Method:** T
@@ -566,8 +567,8 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
   4. As the user, hold a kick-off and a free kick for 6.7 s each.
   5. Read the computer teams' time-outs from VC-32.
 - **Pass if:**
-  - the badge reads 1, 2, 3, 4, 5, with the arm raised
-  - after 5 s the throw-in goes to the other side at the same spot with TOO SLOW, and the badge disappears
+  - the badge counts down 5, 4, 3, 2, 1, with the arm raised
+  - after 5 s the badge shows 0 and the throw-in goes to the other side at the same spot with TOO SLOW; the 0 then clears
   - the throw taken at 3 s plays on with the count stopped
   - the held goal kick becomes a corner to the attackers from the corner arc after 5 s
   - there is no count at the kick-off or the free kick
