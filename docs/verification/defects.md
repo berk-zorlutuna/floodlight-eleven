@@ -26,3 +26,10 @@ Found while verifying the new features, and corrected before this run:
 | VC-41 | Shooting rating changed shot accuracy too little: 91% v 84% on target for 95 v 40. | Software defect | The shooting rating now has a stronger effect on aim error. |
 | — | Stamina first stayed near full all match (recovery outweighed drain), then emptied by half time. | Software defect | Drain and recovery rates re-tuned; average outfield stamina is now about 0.7 at full time. |
 | VC-41, VC-47, VC-48 | Test helpers reused one kick ID, so the keeper ignored repeat shots; they did not clear skill-move cooldowns; and the half-time check set stamina before players had stopped running. | Test errors | Corrected in the test helpers. |
+
+### Version 1.2 (referee and kick-off set pieces)
+
+| Case | Finding | Kind | Correction |
+| --- | --- | --- | --- |
+| VC-51 | At a held kick-off, J with no direction kicked the ball forward to nobody, because every team-mate is behind the taker. | Software defect | A kick-off pass with no team-mate in the held direction now goes to the nearest team-mate. |
+| VC-28 | The audio case waited for kick sounds without taking the user's kick-off, which now waits for the user. | Test error | The case now presses J after kick-off. |

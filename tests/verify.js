@@ -374,7 +374,7 @@ function moreCases() {
       const init = `(()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;window.__audio={ctx:0,osc:0,src:0};window.AudioContext=class extends C{constructor(...a){super(...a);window.__audio.ctx++;}createOscillator(){window.__audio.osc++;return super.createOscillator();}createBufferSource(){window.__audio.src++;return super.createBufferSource();}};})();`;
       const pg = await newPage({ initScript: init });
       const r = await pg.evaluate(async () => { const fe = window.__fe, a = window.__audio, wait = ms => new Promise(r => setTimeout(r, ms)); const before = { ...a };
-        document.querySelector('[data-opt=side] [data-v="0"]').click(); document.querySelector('#start').click(); const afterStart = { ...a }; T.toPlay(); const afterKick = { ...a }; T.step(600); const afterPlay = { ...a };
+        document.querySelector('[data-opt=side] [data-v="0"]').click(); document.querySelector('#start').click(); const afterStart = { ...a }; T.toPlay(); const afterKick = { ...a }; T.press('KeyJ'); T.step(600); const afterPlay = { ...a };
         T.press('KeyM'); const m1 = T.banner(); T.press('KeyM'); const m2 = T.banner(); return { before, afterStart, afterKick, afterPlay, m1, m2 }; });
       await pg.context().close();
       const ok = r.before.ctx === 0 && r.afterStart.ctx === 1 && r.afterKick.osc > r.afterStart.osc && r.afterPlay.src > r.afterKick.src && r.m1 === 'SOUND OFF' && r.m2 === 'SOUND ON';
@@ -405,7 +405,7 @@ function moreCases() {
       const N = 10, tot = {};
       let maxTeam = 0, earliest = 99;
       for (let m = 0; m < N; m++) { const st = await pg.evaluate(() => matchStats(false)); for (const k in st) tot[k] = (tot[k] || 0) + st[k]; maxTeam = Math.max(maxTeam, st.subsMaxTeam); earliest = Math.min(earliest, st.subsEarliest); }
-      aiStats = { N, through: tot.through, skills: tot.skills, subs: tot.subs, subsMaxTeam: maxTeam, subsEarliest: earliest, ftSta: tot.ftSta };
+      aiStats = { N, wasted: tot.wasted, through: tot.through, skills: tot.skills, subs: tot.subs, subsMaxTeam: maxTeam, subsEarliest: earliest, ftSta: tot.ftSta };
       const conv = tot.goals / tot.shots, gr = tot.recv_gr / tot.pass_gr, lob = tot.recv_lob / tot.pass_lob, slides = tot.slides / N, offs = tot.offs / N;
       const ok = conv >= 0.10 && conv <= 0.30 && gr >= 0.75 && lob >= 0.65 && slides >= 1 && offs <= 2;
       return { pass: ok, stats: tot, evidence: `${N} matches of 5 minutes, both teams computer-controlled. Shots ${tot.shots}, goals ${tot.goals}: conversion ${pct(tot.goals, tot.shots)} (${(tot.goals / N).toFixed(1)} goals per match). Ground passes received ${tot.recv_gr}/${tot.pass_gr} (${pct(tot.recv_gr, tot.pass_gr)}). Lofted passes received ${tot.recv_lob}/${tot.pass_lob} (${pct(tot.recv_lob, tot.pass_lob)}). Per match: sliding tackles ${slides.toFixed(1)}, offsides ${offs.toFixed(1)}, fouls ${(tot.fouls / N).toFixed(1)}, yellow cards ${(tot.yel / N).toFixed(1)}, red cards ${(tot.reds / N).toFixed(2)}.` };
@@ -419,9 +419,9 @@ function moreCases() {
   ];
 }
 
-const STATS_HELPER = `window.matchStats=(bot)=>{const fe=window.__fe;T.start(bot?0:-1,300);const st={shots:0,goals:0,pass_gr:0,recv_gr:0,pass_lob:0,recv_lob:0,upass_gr:0,urecv_gr:0,ulost_near:0,slides:0,through:0,skills:0,subs:0,subsEarliest:99};
+const STATS_HELPER = `window.matchStats=(bot)=>{const fe=window.__fe;T.start(bot?0:-1,300);const st={shots:0,goals:0,pass_gr:0,recv_gr:0,pass_lob:0,recv_lob:0,upass_gr:0,urecv_gr:0,ulost_near:0,slides:0,through:0,skills:0,subs:0,subsEarliest:99,wasted:0};
   let pend=null,shot=null;fe.onEvent=(k,d)=>{if(k==='pass'){const user=bot&&d.p===fe.ctrl;pend={q:d.q,t:d.p.team,lob:d.lob,user};if(user){if(!d.lob)st.upass_gr++;}else st[d.lob?'pass_lob':'pass_gr']++;}
-    if(k==='shot'&&!(bot&&d.p===fe.ctrl)){st.shots++;shot={t:d.p.team};}if(k==='slide'&&!(bot&&d.p===fe.ctrl))st.slides++;if(k==='pass'&&d.through&&!(bot&&d.p===fe.ctrl))st.through++;if(k==='skill'&&!(bot&&d.p===fe.ctrl))st.skills++;if(k==='sub'){st.subs++;st.subsEarliest=Math.min(st.subsEarliest,fe.gameMin());}};
+    if(k==='shot'&&!(bot&&d.p===fe.ctrl)){st.shots++;shot={t:d.p.team};}if(k==='slide'&&!(bot&&d.p===fe.ctrl))st.slides++;if(k==='pass'&&d.through&&!(bot&&d.p===fe.ctrl))st.through++;if(k==='skill'&&!(bot&&d.p===fe.ctrl))st.skills++;if(k==='wasted')st.wasted++;if(k==='sub'){st.subs++;st.subsEarliest=Math.min(st.subsEarliest,fe.gameMin());}};
   const key=T.key;let owner=null,state=fe.state,botT=0,held=null,holdEnd=0,t=0;
   while(fe.state!=='fulltime'&&t<60*600){fe.step(1);t++;const o=fe.ball.owner;
     if(o!==owner){owner=o;if(o&&pend){const ok=o===pend.q;if(pend.user){if(!pend.lob){if(ok)st.urecv_gr++;else if(o.team!==pend.t&&Math.hypot(pend.q.x-fe.ball.x,pend.q.z-fe.ball.z)<1.5)st.ulost_near++;}}else if(ok)st[pend.lob?'recv_lob':'recv_gr']++;pend=null;}if(o&&shot)shot=null;}
@@ -674,6 +674,68 @@ function careerCases(pg) {
   ];
 }
 
+
+// ---------------------------------------------------------------- kick-off set piece and the referee
+function refCases(pg) {
+  const ev = (fn, arg) => pg.evaluate(fn, arg);
+  return [
+    { id: 'VC-51', title: 'Kick-off as a set piece', reqs: ['SWR-027'], method: 'T', async run() {
+      const r = await ev(() => { const fe = window.__fe, o = {};
+        // computer kick-off: everyone waits until the taker plays the ball
+        T.start(-1); T.until(() => fe.state === 'play', 600); const tk = fe.ball.owner, pos = fe.all.map(p => [p.x, p.z]); let held = 0, maxMove = 0;
+        while (fe.ball.lock === 'kickoff' && held < 400) { T.step(1); held++; if (fe.ball.lock === 'kickoff') fe.all.forEach((p, i) => { if (p !== tk) maxMove = Math.max(maxMove, Math.hypot(p.x - pos[i][0], p.z - pos[i][1])); }); }
+        o.ai = { lock: held > 0, heldFor: held / 60, maxMove, taken: fe.ball.lock === null && fe.ball.owner !== tk };
+        // the user's kick-off: wait for the user, no moving, then pass or shoot
+        const userKick = () => { for (let k = 0; k < 12; k++) { T.start(0); T.until(() => fe.state === 'play', 600); if (fe.ball.owner && fe.ball.owner.team === fe.humanTeam) return true; } return false; };
+        o.found = userKick(); const me = fe.ball.owner; const p0 = fe.all.map(p => [p.x, p.z]); T.key('KeyD', true); T.step(300); T.key('KeyD', false);
+        o.user = { ctrl: fe.ctrl === me, lock: fe.ball.lock, still: fe.ball.owner === me, moved: Math.max(...fe.all.map((p, i) => Math.hypot(p.x - p0[i][0], p.z - p0[i][1]))) };
+        const e0 = T.ev.length; T.press('KeyJ'); T.step(2); const pe = T.ev.slice(e0).find(e => e.k === 'pass'); o.user.pass = !!pe && pe.p === me; o.user.after = fe.ball.lock;
+        userKick(); const me2 = fe.ball.owner; const e1 = T.ev.length; T.key('KeyK', true); T.step(20); T.key('KeyK', false); T.step(1); o.shot = T.ev.slice(e1).some(e => e.k === 'shot' && e.p === me2);
+        // defending the opponents' kick-off: the user's player cannot move in yet
+        let k = 0; do { T.start(0); T.until(() => fe.state === 'play', 600); } while (fe.ball.owner.team === fe.humanTeam && k++ < 12);
+        const c = fe.ctrl, c0 = [c.x, c.z]; T.key('KeyA', true); T.step(15); T.key('KeyA', false); o.defend = { lock: k <= 12, moved: Math.hypot(c.x - c0[0], c.z - c0[1]) };
+        return o; });
+      const ok = r.ai.lock && r.ai.taken && r.ai.heldFor < 2 && r.ai.maxMove < 0.05 && r.found && r.user.ctrl && r.user.lock === 'kickoff' && r.user.still && r.user.moved < 0.05 && r.user.pass && r.user.after === null && r.shot && r.defend.moved < 0.05;
+      return { pass: ok, evidence: `Computer kick-off: the ball was held as a set piece for ${r.ai.heldFor.toFixed(2)} s, during which no other player moved more than ${r.ai.maxMove.toFixed(3)}; then the taker played it (${r.ai.taken}). User kick-off: the user controls the taker ${r.user.ctrl}; after 5 s holding D the ball is still held ("${r.user.lock}", still his ${r.user.still}) and nobody moved more than ${r.user.moved.toFixed(3)}; J played a pass ${r.user.pass} and released the set piece (lock now ${r.user.after}). Shooting straight from a kick-off is allowed ${r.shot}. Defending an opponents' kick-off, the user's player moved ${r.defend.moved.toFixed(3)} while holding A.` };
+    } },
+    { id: 'VC-52', title: 'Referee on the pitch', reqs: ['SWR-150'], method: 'T', async run() {
+      const r = await ev(() => { const fe = window.__fe, R = fe.referee, HL = fe.dims.HL, HW = fe.dims.HW; T.start(-1); T.toPlay(); fe.sim(1);
+        const vis = R.mesh.g.visible && R.mesh.g.parent !== null; let inside = true, minP = 1e9, dists = [], travel = 0, px = R.x, pz = R.z, n = 0;
+        for (let i = 0; i < 240; i++) { T.step(15); if (fe.state === 'fulltime') break; n++; if (Math.abs(R.x) > HL + 2.01 || Math.abs(R.z) > HW + 2.01) inside = false;
+          for (const p of fe.all) minP = Math.min(minP, Math.hypot(p.x - R.x, p.z - R.z)); dists.push(Math.hypot(fe.ball.x - R.x, fe.ball.z - R.z)); travel += Math.hypot(R.x - px, R.z - pz); px = R.x; pz = R.z; }
+        dists.sort((a, b) => a - b); const shirt = R.mesh.mats.shirt.color.getHex(), team = fe.teams.map(t => t.def.shirt);
+        const cd = (a, b) => { const dr = (a >> 16) - (b >> 16), dg = ((a >> 8) & 255) - ((b >> 8) & 255), db = (a & 255) - (b & 255); return Math.sqrt(dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11) * 1.6; };
+        return { vis, inside, minP, median: dists[dists.length >> 1], p90: dists[Math.floor(dists.length * 0.9)], travel, n, shirt: shirt.toString(16), contrast: Math.min(...team.map(t => cd(shirt, t))), notPlayer: !fe.all.includes(R) }; });
+      const ok = r.vis && r.inside && r.minP >= 0.85 && r.median >= 6 && r.median <= 25 && r.travel > 100 && r.contrast >= 90 && r.notPlayer;
+      return { pass: ok, evidence: `The referee figure is in the scene ${r.vis} and is not one of the 22 players ${r.notPlayer}; kit #${r.shirt}, colour distance from both teams' shirts at least ${r.contrast.toFixed(0)}. Over ${r.n} samples (${(r.n * 0.25).toFixed(0)} s of play) he stayed on or beside the pitch ${r.inside}, never closer than ${r.minP.toFixed(2)} to a player, kept a median ${r.median.toFixed(1)} from the ball (90th percentile ${r.p90.toFixed(1)}) and covered ${r.travel.toFixed(0)}.` };
+    } },
+    { id: 'VC-53', title: "Referee's five-count at throw-ins and goal kicks", reqs: ['SWR-151'], method: 'T, A', async run() {
+      const r = await ev(() => { const fe = window.__fe, R = fe.referee, HL = fe.dims.HL, HW = fe.dims.HW, q = s => document.querySelector(s); const o = {};
+        const throwFor = () => { T.start(0); T.toPlay(); T.press('KeyJ'); T.step(60); T.toPlay(); T.reset(); T.park([]); const A = fe.teams[0]; T.loose({ x: 10, z: HW - 0.5, y: 0.2, vz: 8, lastTouch: A.opp }); T.until(() => fe.state === 'restart', 120); T.until(() => fe.state === 'play' && fe.rc.on, 600); return { x: fe.ball.x, z: fe.ball.z, taker: fe.ball.owner }; };
+        // untaken throw-in: count 1..5 with the arm up, then the throw goes to the other side
+        let t = throwFor(); const seen = [], arm = []; let k = 0; while (fe.state === 'play' && k < 400) { T.step(1); k++; if (k % 60 === 30) { fe.sim(1); seen.push(q('#refCount').textContent); arm.push(R.mesh.arms[1].rotation.x); fe.ball.owner === t.taker || 0; } }
+        o.lapse = { seen: seen.join(''), arm: Math.max(...arm), secs: k / 60, type: fe.restart && fe.restart.type, team: fe.restart && fe.restart.team.short, mine: fe.teams[0].short, x: fe.ball.x, z: fe.ball.z, x0: t.x, z0: t.z, banner: T.banner(), badge: (fe.sim(1), q('#refCount').hidden) };
+        // taken in time: no penalty
+        t = throwFor(); T.step(170); const e0 = T.ev.length; T.press('KeyJ'); T.step(2); o.inTime = { passed: T.ev.slice(e0).some(e => e.k === 'pass'), counting: fe.rc.on, state: fe.state };
+        // goal kick held by the keeper: a corner to the other side
+        T.start(-1); T.toPlay(); T.reset(); T.park([]); const def = fe.teams.find(x => x.dir === -1), att = def.opp, gk = def.players[0]; T.loose({ x: HL - 1, z: 10, y: 0.3, vx: 10, lastTouch: att });
+        T.until(() => fe.state === 'restart', 120); T.until(() => fe.state === 'play', 600); gk.decideT = 99; gk.holdT = 99; k = 0; while (fe.state === 'play' && k < 400) { T.step(1); k++; }
+        o.gk = { secs: k / 60, type: fe.restart && fe.restart.type, team: fe.restart && fe.restart.team === att, x: fe.ball.x, z: fe.ball.z, HL, HW }; gk.decideT = 0; gk.holdT = 0;
+        // no count at free kicks, corners or kick-offs
+        T.start(0); T.until(() => fe.state === 'play', 600); let other = []; const hold = () => { let c = false; for (let i = 0; i < 400; i++) { T.step(1); if (fe.rc.on) c = true; } return c || fe.state !== 'play'; };
+        if (fe.ball.lock === 'kickoff' && fe.ball.owner.team === fe.humanTeam) other.push(['kickoff', hold()]);
+        T.press('KeyJ'); T.step(30); T.toPlay(); T.reset(); const A = fe.teams[0], B = A.opp, c = A.players[6], qq = B.players[6]; T.park([c, qq]); c.x = A.dir * 5; c.z = 0; qq.x = c.x - A.dir * 0.8; qq.z = 0; fe.foul(qq, c, false); T.until(() => fe.state === 'play', 900);
+        if (fe.ball.owner && fe.ball.owner.team === A) other.push([fe.ball.lock, hold()]);
+        o.other = other; return o; });
+      const ai = aiStats; const L = r.lapse, g = r.gk;
+      const ok = L.seen === '12345' && L.arm < -1.5 && L.secs <= 5.1 && L.type === 'throw' && L.team !== L.mine && Math.abs(L.x - L.x0) < 0.6 && Math.abs(L.z - L.z0) < 0.6 && /TOO SLOW/.test(L.banner) && L.badge
+        && r.inTime.passed && !r.inTime.counting && r.inTime.state === 'play' && g.secs <= 5.1 && g.type === 'corner' && g.team && Math.abs(Math.abs(g.x) - (g.HL - 0.4)) < 0.01 && Math.abs(Math.abs(g.z) - (g.HW - 0.4)) < 0.01
+        && r.other.length >= 2 && r.other.every(x => !x[1]) && ai && ai.wasted === 0;
+      return { pass: !!ok, evidence: `Untaken throw-in by the user: the badge over the referee read ${L.seen.split('').join(', ')} a second apart with his arm raised (rotation ${L.arm.toFixed(2)}); after ${L.secs.toFixed(2)} s the throw-in was given to the other side at the same spot (Δx ${Math.abs(L.x - L.x0).toFixed(2)}, Δz ${Math.abs(L.z - L.z0).toFixed(2)}) with "${L.banner}", and the badge was then hidden ${L.badge}. A throw-in taken at about 3 s: passed ${r.inTime.passed}, count stopped ${!r.inTime.counting}, play went on ${r.inTime.state === 'play'}. A goal kick held by the keeper: after ${g.secs.toFixed(2)} s a ${g.type} to the attacking side ${g.team} from the corner arc (${g.x.toFixed(2)}, ${g.z.toFixed(2)}). No count while the user held ${r.other.map(x => x[0]).join(' and ')} for 6.7 s: ${r.other.every(x => !x[1])}. Computer takers ran out of time ${ai ? ai.wasted : 'n/a'} times in ${ai ? ai.N : 0} simulated matches.` };
+    } },
+  ];
+}
+
 // ---------------------------------------------------------------- report
 function gitInfo() {
   try { return { commit: execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim(), dirty: execSync('git status --porcelain floodlight-eleven.html', { cwd: ROOT }).toString().trim() !== '' }; } catch (e) { return { commit: 'unknown', dirty: false }; }
@@ -722,7 +784,7 @@ function writeReport(meta) {
   const pg = await newPage();
   await pg.addScriptTag({ content: OFFSIDE_HELPER + STATS_HELPER });
   await pg.screenshot({ path: path.join(OUT_DIR, 'menu.png') }).catch(() => {});
-  const list = [...cases(pg), ...moreCases(), ...careerCases(pg)];
+  const list = [...cases(pg), ...moreCases(), ...careerCases(pg), ...refCases(pg)];
   const only = process.argv.slice(2);
   for (const c of list) {
     if (only.length && !only.includes(c.id)) continue;

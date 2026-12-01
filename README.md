@@ -52,7 +52,8 @@ Press **CAREER MODE** on the start screen to found your own club:
 - Through balls, skill moves, player stamina and substitutions, and a name tag over your player
 - Sliding tackles for you and the computer defenders
 - Ball physics with bounces, rolling friction, posts and crossbar
-- Throw-ins, corners, goal kicks, kick-offs, half time and full time
+- Throw-ins, corners, goal kicks, kick-offs (held as set pieces until played), half time and full time
+- A referee on the pitch who follows play and counts to five at throw-ins and goal kicks; too slow, and the restart goes to the other team (a goal kick becomes a corner)
 - Offside, judged at the moment of the pass and flagged when the offside player receives the ball
 - Fouls with free kicks and penalties, yellow cards, second yellows and straight reds; a sent-off player leaves the pitch for the rest of the match
 - Scoreboard, match clock, mini-map and shot-power bar
@@ -62,9 +63,9 @@ Press **CAREER MODE** on the start screen to found your own club:
 
 | Document | Contents |
 | --- | --- |
-| [System Requirements](docs/SYSTEM_REQUIREMENTS.md) | What the game must do, as seen by a player (SYS-01 to SYS-25) |
-| [Software Requirements](docs/SOFTWARE_REQUIREMENTS.md) | Measurable software behaviour, traced to the system requirements (SWR-001 to SWR-144) |
-| [Verification Cases](docs/VERIFICATION_CASES.md) | How each software requirement is verified (VC-01 to VC-50) |
+| [System Requirements](docs/SYSTEM_REQUIREMENTS.md) | What the game must do, as seen by a player (SYS-01 to SYS-26) |
+| [Software Requirements](docs/SOFTWARE_REQUIREMENTS.md) | Measurable software behaviour, traced to the system requirements (SWR-001 to SWR-151) |
+| [Verification Cases](docs/VERIFICATION_CASES.md) | How each software requirement is verified (VC-01 to VC-53) |
 | [Verification Results](docs/VERIFICATION_RESULTS.md) | Latest run: result and evidence per case, requirement coverage, defects found |
 
 The automated cases run in headless Chromium:

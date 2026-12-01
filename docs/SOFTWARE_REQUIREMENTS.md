@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SWR — Software Requirements Specification |
 | Software | `floodlight-eleven.html` |
-| Version | 1.1 |
+| Version | 1.2 |
 | Parent | [System Requirements](SYSTEM_REQUIREMENTS.md) |
 | Verified by | [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
@@ -68,6 +68,14 @@ Parent: SYS-08 · Method: T · Case: VC-09
 - otherwise → a goal kick taken by the defending goalkeeper
 
 Parent: SYS-08 · Method: T · Case: VC-10
+
+**SWR-027 — Kick-off as a set piece.** When a kick-off starts, the kicking team's taker holds the ball on the centre spot.
+- The ball stays there until he passes or shoots; a computer taker plays it within 2 s.
+- Until then no other player moves, including the user's player when defending.
+- The user's taker cannot run with the ball. J/Z, L/C, I or K/X play it; J/Z with no team-mate in the held direction passes to the nearest team-mate.
+- A shot straight from the kick-off is allowed.
+
+Parent: SYS-08 · Method: T · Case: VC-51
 
 ### 2.4 Offside
 
@@ -390,7 +398,25 @@ Parent: SYS-25 · Method: T, A · Case: VC-49
 **SWR-144 — Name tag.** Above the controlled player the software shall show his shirt number, his surname and a stamina bar coloured green, amber or red. It shall be hidden in Watch mode.
 Parent: SYS-25 · Method: T · Case: VC-50
 
-### 2.14 Performance
+### 2.14 Referee
+
+**SWR-150 — Referee on the pitch.** A referee figure in a fluorescent yellow shirt and black shorts shall be on the pitch throughout. He is not one of the 22 players and never touches the ball. His shirt shall differ clearly from both teams' shirts.
+- In open play he follows a few metres behind the play, toward the far touchline, staying within 2 of the pitch.
+- At restarts he stands a few metres from the ball, facing the taker.
+- He steps around players, coming no closer than 0.85 to any of them.
+- Over a match his median distance from the ball shall be 6–25.
+
+Parent: SYS-26 · Method: T · Case: VC-52
+
+**SWR-151 — Referee's count.** When a throw-in or goal kick is handed to its taker, the referee raises his arm and counts from 1 to 5, one count a second. His arm chops down on each count, and the count is shown in a badge above his head.
+- If the ball is played before the count ends, play goes on.
+- If the taker still has the ball after 5 s, the other team gets the restart, announced as TOO SLOW: a throw-in from the same spot, or a corner kick instead of a goal kick.
+- There is no count at free kicks, corner kicks, penalties or kick-offs.
+- Computer takers shall never run out of time in simulated matches.
+
+Parent: SYS-26 · Method: T, A · Case: VC-53
+
+### 2.15 Performance
 
 **SWR-100 — Simulation cost.** One simulation step (1/60 s of match time, all 22 players and the ball) shall take no more than 2 ms of CPU time on average.
 Parent: SYS-21 · Method: T · Case: VC-30

@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | Software Verification Cases |
 | Software | `floodlight-eleven.html` |
-| Version | 1.1 |
+| Version | 1.2 |
 | Verifies | [Software Requirements](SOFTWARE_REQUIREMENTS.md) |
 | Results | [Verification Results](VERIFICATION_RESULTS.md) |
-| Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-50. |
+| Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-53. |
 
 ## 1. Approach
 
@@ -534,6 +534,45 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 - **Procedure:** Playing, set the controlled player's stamina to 0.42 and render a frame. Then check Watch mode.
 - **Pass if:** the tag is on screen and reads "number SURNAME" with a 42% stamina bar, and it is hidden in Watch mode.
 
+### VC-51 — Kick-off as a set piece
+- **Requirements:** SWR-027 · **Method:** T
+- **Procedure:**
+  1. Watch a computer kick-off.
+  2. Start matches as Harbor City until Harbor City kicks off. Hold D for 5 s, then press J.
+  3. At another user kick-off, hold and release K.
+  4. At an opponents' kick-off, hold A.
+- **Pass if:**
+  - at the computer kick-off the ball is held for under 2 s, no other player moves before the kick, and the taker then plays it
+  - at the user's kick-off the taker is the controlled player, the ball is still held after 5 s, and nobody has moved
+  - J plays a pass and ends the set piece
+  - a shot from the kick-off is allowed
+  - the defending user's player does not move before the kick
+
+### VC-52 — Referee on the pitch
+- **Requirements:** SWR-150 · **Method:** T
+- **Procedure:** Watch 60 s of a computer match, sampling the referee every 0.25 s.
+- **Pass if:**
+  - the referee is in the scene and is not one of the players
+  - his shirt differs from both teams' (colour distance at least 90)
+  - he stays within 2 of the pitch and never comes closer than 0.85 to a player
+  - his median distance from the ball is 6–25, and he covers more than 100 over the minute
+
+### VC-53 — Referee's five-count at throw-ins and goal kicks
+- **Requirements:** SWR-151 · **Method:** T, A
+- **Procedure:**
+  1. As Harbor City, leave a throw-in untaken, reading the badge and the referee's arm once a second.
+  2. Take another throw-in at about 3 s.
+  3. In a computer match, stop the keeper taking a goal kick.
+  4. As the user, hold a kick-off and a free kick for 6.7 s each.
+  5. Read the computer teams' time-outs from VC-32.
+- **Pass if:**
+  - the badge reads 1, 2, 3, 4, 5, with the arm raised
+  - after 5 s the throw-in goes to the other side at the same spot with TOO SLOW, and the badge disappears
+  - the throw taken at 3 s plays on with the count stopped
+  - the held goal kick becomes a corner to the attackers from the corner arc after 5 s
+  - there is no count at the kick-off or the free kick
+  - computer takers never run out of time
+
 ### VC-34 — No script errors across the whole run
 - **Requirements:** SWR-003 · **Method:** T
 - **Procedure:** Record every uncaught error and console error on every page throughout the run, apart from the blocked web-font requests. The run includes 16 complete 5-minute matches.
@@ -556,6 +595,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 | SWR-024 | VC-08 |
 | SWR-025 | VC-09 |
 | SWR-026 | VC-10 |
+| SWR-027 | VC-51 |
 | SWR-030 | VC-11, VC-12 |
 | SWR-031 | VC-11 |
 | SWR-032 | VC-32 |
@@ -603,3 +643,5 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 | SWR-142 | VC-48 |
 | SWR-143 | VC-49 |
 | SWR-144 | VC-50 |
+| SWR-150 | VC-52 |
+| SWR-151 | VC-53 |

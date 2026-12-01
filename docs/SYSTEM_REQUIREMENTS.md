@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SYS — System Requirements Specification |
 | Product | Floodlight Eleven, a 3D 11-a-side football game for the web browser |
-| Version | 1.1 (adds career mode, squads, club identity and match depth) |
+| Version | 1.2 (adds the referee and kick-offs as set pieces) |
 | Related | [Software Requirements](SOFTWARE_REQUIREMENTS.md) · [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
 ## 1. Purpose and scope
@@ -49,7 +49,7 @@ Besides one-off matches, the user can found a club and run it over many seasons.
 
 ### 4.3 Laws of the game
 
-**SYS-08 — Restarts.** The game shall apply kick-offs, goals, throw-ins, goal kicks and corner kicks.
+**SYS-08 — Restarts.** The game shall apply kick-offs, goals, throw-ins, goal kicks and corner kicks. Kick-offs shall be set pieces: the ball is held on the centre spot until the kicking team plays it.
 
 **SYS-09 — Offside.** The game shall apply the offside law.
 
@@ -99,6 +99,8 @@ Players shall improve, decline and retire over time.
 
 **SYS-24 — Club identity.** The user shall choose the club's name, short name, crest and home and away kits, and expand its stadium. These shall appear in matches and throughout the career screens.
 
+**SYS-26 — Referee.** A referee shall be visible on the pitch, keeping up with play without getting in its way. At throw-ins and goal kicks he shall count to five with an arm signal. If the ball has not been put into play by the end of the count, the other team shall be given the restart: a throw-in for a throw-in, or a corner kick for a goal kick.
+
 ### 4.7 Quality
 
 **SYS-20 — Robustness.** The game shall run complete matches without script errors.
@@ -116,7 +118,7 @@ Players shall improve, decline and retire over time.
 | SYS-05 | SWR-032, SWR-060, SWR-082 |
 | SYS-06 | SWR-002, SWR-020, SWR-021, SWR-022 |
 | SYS-07 | SWR-002 |
-| SYS-08 | SWR-023, SWR-024, SWR-025, SWR-026 |
+| SYS-08 | SWR-023, SWR-024, SWR-025, SWR-026, SWR-027 |
 | SYS-09 | SWR-030, SWR-031, SWR-032 |
 | SYS-10 | SWR-040, SWR-041, SWR-042 |
 | SYS-11 | SWR-043, SWR-044, SWR-045 |
@@ -134,3 +136,4 @@ Players shall improve, decline and retire over time.
 | SYS-23 | SWR-120, SWR-121, SWR-122, SWR-123, SWR-124 |
 | SYS-24 | SWR-110, SWR-130, SWR-131 |
 | SYS-25 | SWR-142, SWR-143, SWR-144 |
+| SYS-26 | SWR-150, SWR-151 |
