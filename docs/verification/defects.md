@@ -41,3 +41,9 @@ Requirement changes, not defects: SWR-071 (the receiver always chases, with no c
 ### Version 1.4 (goal kicks count down from eight)
 
 A requirement change, not a defect: SWR-151 now gives goal kicks 8 counts and throw-ins 5. VC-53 now reads the goal-kick countdown. Its timing tolerance was widened slightly: the test starts timing a frame or two after the count begins, so 8 s measures as about 7.87 s.
+
+### Version 1.5 (referee kit)
+
+| Case | Finding | Kind | Correction |
+| --- | --- | --- | --- |
+| VC-52 | While recording a goal-kick clip, the referee's fluorescent yellow was nearly the same as Northvale's goalkeeper kit, so the keeper and the referee were hard to tell apart. VC-52 compared the referee only with the outfield shirts. | Software defect, and a gap in the test | Before each match the referee now wears whichever of five kits differs most from both teams' shirts and goalkeepers. VC-52 now includes the goalkeepers. |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SWR — Software Requirements Specification |
 | Software | `floodlight-eleven.html` |
-| Version | 1.4 (goal kicks count down from 8) |
+| Version | 1.5 (referee kit chosen to stand out) |
 | Parent | [System Requirements](SYSTEM_REQUIREMENTS.md) |
 | Verified by | [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
@@ -400,7 +400,7 @@ Parent: SYS-25 · Method: T · Case: VC-50
 
 ### 2.14 Referee
 
-**SWR-150 — Referee on the pitch.** A referee figure in a fluorescent yellow shirt and black shorts shall be on the pitch throughout. He is not one of the 22 players and never touches the ball. His shirt shall differ clearly from both teams' shirts.
+**SWR-150 — Referee on the pitch.** A referee figure shall be on the pitch throughout. He is not one of the 22 players and never touches the ball. For each match his shirt is chosen from five referee kits (fluorescent yellow, black, pink, cyan, orange): the one that differs most from both teams' shirts and both goalkeepers' shirts.
 - In open play he follows a few metres behind the play, toward the far touchline, staying within 2 of the pitch.
 - At restarts he stands a few metres from the ball, facing the taker.
 - He steps around players, coming no closer than 0.85 to any of them.

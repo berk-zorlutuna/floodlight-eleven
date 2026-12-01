@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | Software Verification Cases |
 | Software | `floodlight-eleven.html` |
-| Version | 1.4 |
+| Version | 1.5 |
 | Verifies | [Software Requirements](SOFTWARE_REQUIREMENTS.md) |
 | Results | [Verification Results](VERIFICATION_RESULTS.md) |
 | Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-53. |
@@ -554,7 +554,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 - **Procedure:** Watch 60 s of a computer match, sampling the referee every 0.25 s.
 - **Pass if:**
   - the referee is in the scene and is not one of the players
-  - his shirt differs from both teams' (colour distance at least 90)
+  - his shirt differs from both teams' shirts and both goalkeepers' (colour distance at least 90)
   - he stays within 2 of the pitch and never comes closer than 0.85 to a player
   - his median distance from the ball is 6–25, and he covers more than 100 over the minute
 

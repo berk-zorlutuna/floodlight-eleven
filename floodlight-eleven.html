@@ -543,7 +543,14 @@ const cardMesh=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.5,0.03),new THREE.Mes
 cardMesh.visible=false;scene.add(cardMesh);
 // referee: on the pitch but not a player; never touches the ball
 const referee={x:-4,z:-12,vx:0,vz:0,fa:0,phase:0,mesh:makePlayerMesh({shirt:0xd4f531,shorts:0x111418,socks:0x111418,gk:0xd4f531},false)};
-referee.mesh.mats.skin.color.setHex(SKIN[2]);referee.mesh.mats.hair.color.setHex(HAIR[4]);
+referee.mesh.mats.skin.color.setHex(SKIN[2]);
+const REF_KITS=[0xd4f531,0x111418,0xff4fa3,0x3ad6ff,0xff8a1f]; // fluorescent yellow, black, pink, cyan, orange
+function setRefereeKit(){ // the kit that stands out most from both teams' shirts and goalkeepers
+  const others=[];for(const t of teams)others.push(t.def.shirt,t.def.gk);let best=REF_KITS[0],bs=-1;
+  for(const k of REF_KITS){const m=Math.min(...others.map(o=>colorDist(k,o)));if(m>bs){bs=m;best=k;}}
+  const m=referee.mesh.mats;m.shirt.color.setHex(best);m.socks.color.setHex(best===0x111418?0x111418:0x111418);m.shorts.color.setHex(best===0x111418?0x2a2f38:0x111418);
+  $('refCount').style.borderColor=$('refCount').style.color=hexS(best===0x111418?0xd4f531:best);
+}referee.mesh.mats.hair.color.setHex(HAIR[4]);
 // the referee's count at throw-ins and goal kicks: five seconds to put the ball in play
 const rc={on:false,t:0,limit:5,type:null,team:null,taker:null,x:0,z:0,zeroT:0};
 const COUNT_FROM={throw:5,goalkick:8}; // seconds the referee allows, counted down to 0
@@ -670,7 +677,7 @@ function startMatchWith(m,snap){
   attract=false;sfx.init();
   if(sfx.ctx&&sfx.ctx.state==='suspended')sfx.ctx.resume();
   matchCtx=m;matchLen=m.len;
-  applyTeam(teams[0],m.home);applyTeam(teams[1],m.away);resetSquads();setStadium(m.stadium||5);
+  applyTeam(teams[0],m.home);applyTeam(teams[1],m.away);resetSquads();setStadium(m.stadium||5);setRefereeKit();
   humanTeam=m.humanSide>=0?teams[m.humanSide]:null;
   teams[0].cfg=m.cfgs[0];teams[1].cfg=m.cfgs[1];
   for(const t of teams)t.score=0;
@@ -825,7 +832,7 @@ $('subsPanel').addEventListener('click',e=>{
 $('again').onclick=()=>startMatch();
 $('ftMenu').onclick=()=>toMenu();
 function toMenu(){paused=false;attract=true;ui.pause.hidden=true;ui.ft.hidden=true;ui.menu.hidden=false;$('career').hidden=true;ui.board.hidden=ui.keys.hidden=ui.camtag.hidden=ui.radar.hidden=ui.touch.hidden=ui.power.hidden=true;humanTeam=null;ctrl=null;matchCtx=null;
-  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);setStadium(5);
+  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);setStadium(5);setRefereeKit();
   for(const t of teams){t.cfg=NORMAL;t.score=0;}teams[0].dir=1;teams[1].dir=-1;resetSquads();setupKickoff(teams[0],true);}
 
 // ---------- actions ----------
@@ -1866,7 +1873,7 @@ window.__fe={teams,ball,all,foul,offside,startSlide,passTo,toMenu,throughTo,skil
 // boot (with live-update snapshot support in the artifact viewer)
 function start(data){
   try{window.claude?.hot?.snapshot?.(()=>({inMatch:!attract&&state!=='fulltime',s0:teams[0].score,s1:teams[1].score,clock,half,settings:{...settings}}));}catch(e){}
-  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);resetSquads();setupKickoff(teams[0],true);
+  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);resetSquads();setRefereeKit();setupKickoff(teams[0],true);
   if(data&&data.inMatch){Object.assign(settings,data.settings||{});startMatch(data);}
   requestAnimationFrame(frame);
 }

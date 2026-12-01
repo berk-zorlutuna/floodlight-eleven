@@ -706,11 +706,11 @@ function refCases(pg) {
         const vis = R.mesh.g.visible && R.mesh.g.parent !== null; let inside = true, minP = 1e9, dists = [], travel = 0, px = R.x, pz = R.z, n = 0;
         for (let i = 0; i < 240; i++) { T.step(15); if (fe.state === 'fulltime') break; n++; if (Math.abs(R.x) > HL + 2.01 || Math.abs(R.z) > HW + 2.01) inside = false;
           for (const p of fe.all) minP = Math.min(minP, Math.hypot(p.x - R.x, p.z - R.z)); dists.push(Math.hypot(fe.ball.x - R.x, fe.ball.z - R.z)); travel += Math.hypot(R.x - px, R.z - pz); px = R.x; pz = R.z; }
-        dists.sort((a, b) => a - b); const shirt = R.mesh.mats.shirt.color.getHex(), team = fe.teams.map(t => t.def.shirt);
+        dists.sort((a, b) => a - b); const shirt = R.mesh.mats.shirt.color.getHex(), team = fe.teams.flatMap(t => [t.def.shirt, t.def.gk]);
         const cd = (a, b) => { const dr = (a >> 16) - (b >> 16), dg = ((a >> 8) & 255) - ((b >> 8) & 255), db = (a & 255) - (b & 255); return Math.sqrt(dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11) * 1.6; };
         return { vis, inside, minP, median: dists[dists.length >> 1], p90: dists[Math.floor(dists.length * 0.9)], travel, n, shirt: shirt.toString(16), contrast: Math.min(...team.map(t => cd(shirt, t))), notPlayer: !fe.all.includes(R) }; });
       const ok = r.vis && r.inside && r.minP >= 0.85 && r.median >= 6 && r.median <= 25 && r.travel > 100 && r.contrast >= 90 && r.notPlayer;
-      return { pass: ok, evidence: `The referee figure is in the scene ${r.vis} and is not one of the 22 players ${r.notPlayer}; kit #${r.shirt}, colour distance from both teams' shirts at least ${r.contrast.toFixed(0)}. Over ${r.n} samples (${(r.n * 0.25).toFixed(0)} s of play) he stayed on or beside the pitch ${r.inside}, never closer than ${r.minP.toFixed(2)} to a player, kept a median ${r.median.toFixed(1)} from the ball (90th percentile ${r.p90.toFixed(1)}) and covered ${r.travel.toFixed(0)}.` };
+      return { pass: ok, evidence: `The referee figure is in the scene ${r.vis} and is not one of the 22 players ${r.notPlayer}; kit #${r.shirt}, colour distance from both teams' shirts and goalkeepers at least ${r.contrast.toFixed(0)}. Over ${r.n} samples (${(r.n * 0.25).toFixed(0)} s of play) he stayed on or beside the pitch ${r.inside}, never closer than ${r.minP.toFixed(2)} to a player, kept a median ${r.median.toFixed(1)} from the ball (90th percentile ${r.p90.toFixed(1)}) and covered ${r.travel.toFixed(0)}.` };
     } },
     { id: 'VC-53', title: "Referee's countdown at throw-ins (5) and goal kicks (8)", reqs: ['SWR-151'], method: 'T, A', async run() {
       const r = await ev(() => { const fe = window.__fe, R = fe.referee, HL = fe.dims.HL, HW = fe.dims.HW, q = s => document.querySelector(s); const o = {};
