@@ -29,6 +29,25 @@ Then open <http://localhost:8765/floodlight-eleven.html>.
 | Space or Q | Switch to the player nearest the ball |
 | V / M / P | Camera angle / sound / pause (substitutions are in the pause menu) |
 
+### Game controller
+
+Plug in or pair a controller (Xbox, PlayStation or most standard gamepads) and press any button.
+
+| Control | Action |
+| --- | --- |
+| Left stick / D-pad | Move |
+| RT or LT | Sprint |
+| A (✕) | Pass; tackle without the ball |
+| B (○), hold | Charge and release to shoot; slide tackle when defending |
+| Y (△) | Lofted pass |
+| X (□) | Through ball |
+| RB | Skill move |
+| LB | Switch player |
+| Back | Camera |
+| Start | Pause (substitutions are in the pause menu) |
+
+In the menus, the D-pad moves between buttons, A presses, B goes back, and Start kicks off. Controllers that can vibrate rumble on shots, slides and goals.
+
 On a phone there is an on-screen joystick with large SHOOT, PASS and THRU buttons and smaller LOB, SKILL, SPRINT and SWITCH buttons; SHOOT becomes SLIDE while defending. Hold the phone sideways.
 
 When a pass is played to you, the receiver always chases the ball by himself until someone has it; hold sprint to make him sprint.
@@ -65,7 +84,7 @@ Press **CAREER MODE** on the start screen to found your own club:
 | --- | --- |
 | [System Requirements](docs/SYSTEM_REQUIREMENTS.md) | What the game must do, as seen by a player (SYS-01 to SYS-26) |
 | [Software Requirements](docs/SOFTWARE_REQUIREMENTS.md) | Measurable software behaviour, traced to the system requirements (SWR-001 to SWR-151) |
-| [Verification Cases](docs/VERIFICATION_CASES.md) | How each software requirement is verified (VC-01 to VC-53) |
+| [Verification Cases](docs/VERIFICATION_CASES.md) | How each software requirement is verified (VC-01 to VC-54) |
 | [Verification Results](docs/VERIFICATION_RESULTS.md) | Latest run: result and evidence per case, requirement coverage, defects found |
 
 The automated cases run in headless Chromium:

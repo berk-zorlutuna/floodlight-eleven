@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SWR — Software Requirements Specification |
 | Software | `floodlight-eleven.html` |
-| Version | 1.5 (referee kit chosen to stand out) |
+| Version | 1.6 (game controller) |
 | Parent | [System Requirements](SYSTEM_REQUIREMENTS.md) |
 | Verified by | [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
@@ -223,6 +223,27 @@ Parent: SYS-18 · Method: T · Case: VC-27
 
 **SWR-094 — Audio.** The software shall create its audio context when the user starts a match, and play a whistle at kick-off. M shall toggle sound off and on, announcing SOUND OFF / SOUND ON.
 Parent: SYS-17 · Method: T, D · Case: VC-28
+
+**SWR-096 — Game controller.** The software shall read any controller the browser reports through the Gamepad API with the standard layout (Xbox, PlayStation and most USB or Bluetooth pads), checking it every frame:
+
+| Control | Action |
+| --- | --- |
+| Left stick (dead zone 0.22) or D-pad | Move |
+| RT or LT | Sprint |
+| A (PlayStation ✕) | Pass, or standing tackle without the ball |
+| B (○), hold | Charge and shoot on release; slide tackle when defending |
+| Y (△) | Lofted pass |
+| X (□) | Through ball |
+| RB | Skill move |
+| LB | Switch player |
+| Back / View | Cycle camera |
+| Start / Menu | Pause and resume |
+
+- **Menus:** in the start menu, pause menu, substitutions, full-time screen and career screens, the D-pad or stick moves a highlighted focus between buttons, A presses the focused button, and B goes back from the pause menu and substitutions. Start kicks off from the start menu and resumes from the pause menu.
+- **Feedback:** once a controller connects, the start menu says so. Once it is used, a controller legend replaces the keyboard hints (and the on-screen touch controls).
+- **Rumble:** controllers that support it rumble on the user's shots, slides and goals.
+
+Parent: SYS-12 · Method: T · Case: VC-54
 
 **SWR-095 — Layout.** At viewport sizes of 390 × 844, 844 × 390 and 1280 × 720 there shall be no horizontal page scroll, and the menu, scoreboard and touch controls shall lie within the viewport.
 Parent: SYS-19 · Method: T · Case: VC-29

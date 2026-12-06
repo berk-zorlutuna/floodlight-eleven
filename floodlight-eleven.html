@@ -45,6 +45,8 @@ button:focus-visible{outline:2px solid var(--flood);outline-offset:2px}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;background:rgba(8,17,29,.92);border:1px solid var(--edge);padding:8px 14px;font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
 #banner .yc{color:var(--flood)}
+.padfocus{outline:3px solid var(--flood)!important;outline-offset:2px}
+tr.padfocus td{background:rgba(255,211,77,.2)}
 #banner .rd{color:#ff4a3d}
 
 #banner{position:fixed;left:0;right:0;top:30%;text-align:center;pointer-events:none;z-index:6;font-family:var(--display);font-weight:900;font-size:clamp(48px,11vw,132px);letter-spacing:.02em;color:var(--chalk);text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 40px rgba(255,211,77,.35);opacity:0;transition:opacity .25s}
@@ -58,8 +60,8 @@ button:focus-visible{outline:2px solid var(--flood);outline-offset:2px}
 #power span{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--muted)}
 
 #radar{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:168px;height:109px;z-index:5;border:1px solid var(--edge);background:rgba(6,20,12,.55)}
-#keys{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;max-width:min(560px,60vw)}
-#keys kbd{font-family:var(--body);font-weight:700;color:var(--chalk);background:rgba(255,255,255,.08);border:1px solid var(--edge);border-bottom-width:2px;padding:0 5px;border-radius:3px;font-size:11.5px}
+#keys,#padKeys{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;max-width:min(560px,60vw)}
+#keys kbd,#padKeys kbd{font-family:var(--body);font-weight:700;color:var(--chalk);background:rgba(255,255,255,.08);border:1px solid var(--edge);border-bottom-width:2px;padding:0 5px;border-radius:3px;font-size:11.5px}
 #camtag{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));z-index:5;font-family:var(--display);font-weight:800;letter-spacing:.16em;font-size:13px;color:var(--muted);background:rgba(13,26,42,.8);padding:6px 10px}
 
 /* sheets */
@@ -191,6 +193,18 @@ td.slot{font-family:var(--display);font-weight:800;color:var(--muted)}
   <span><kbd>V</kbd> camera</span>
   <span><kbd>P</kbd> pause · subs</span>
 </div>
+<div id="padKeys" hidden>
+  <span><kbd>L stick</kbd>/<kbd>D-pad</kbd> move</span>
+  <span><kbd>RT</kbd> sprint</span>
+  <span><kbd>A</kbd> pass · tackle</span>
+  <span><kbd>B</kbd> hold to shoot · slide</span>
+  <span><kbd>Y</kbd> lofted pass</span>
+  <span><kbd>X</kbd> through ball</span>
+  <span><kbd>RB</kbd> skill move</span>
+  <span><kbd>LB</kbd> switch</span>
+  <span><kbd>Back</kbd> camera</span>
+  <span><kbd>Start</kbd> pause · subs</span>
+</div>
 
 <div id="touch" hidden>
   <div id="stick"><div id="knob"></div></div>
@@ -203,6 +217,7 @@ td.slot{font-family:var(--display);font-weight:800;color:var(--muted)}
 <div class="sheet-wrap" id="menu">
   <div class="sheet">
     <h1>Floodlight<br><em>Eleven</em></h1>
+    <p class="sub" id="padNote" hidden></p>
     <p class="sub">Eleven a side under the lights. Harbor City host Northvale in a 4-4-2 derby.<span class="rot"> On a phone, turn it sideways for the full pitch.</span></p>
     <div class="row"><label>Play as</label>
       <div class="seg" data-opt="side"><button data-v="0" aria-pressed="true">Harbor City</button><button data-v="1" aria-pressed="false">Northvale</button><button data-v="-1" aria-pressed="false">Watch</button></div></div>
@@ -223,6 +238,7 @@ td.slot{font-family:var(--display);font-weight:800;color:var(--muted)}
       <b>O</b><span>Skill move: a quick turn that beats a close defender</span>
       <b>Space or Q</b><span>Switch to the player nearest the ball</span>
       <b>V · M · P</b><span>Camera angle · Sound · Pause (substitutions are in the pause menu)</span>
+      <b>Game controller</b><span>Left stick or D-pad move · RT sprint · A pass/tackle · B hold to shoot, slide when defending · Y lofted pass · X through ball · RB skill · LB switch · Back camera · Start pause. In menus: D-pad and A, B to go back</span>
     </div>
   </div>
 </div>
@@ -688,6 +704,7 @@ function startMatchWith(m,snap){
   $('hcr').innerHTML=crestSVG(teams[0].crest,22);$('acr').innerHTML=crestSVG(teams[1].crest,22);
   ui.menu.hidden=true;ui.ft.hidden=true;ui.pause.hidden=true;paused=false;$('career').hidden=true;
   ui.board.hidden=false;ui.camtag.hidden=false;ui.radar.hidden=isTouch;ui.keys.hidden=isTouch||!humanTeam;ui.touch.hidden=!(isTouch&&humanTeam);
+  updatePadHints();
   $('quit').textContent=m.career?'Leave match (not counted)':'Back to menu';
   $('again').hidden=$('ftMenu').hidden=!!m.career;$('ftCont').hidden=!m.career;
   ctrl=null;
@@ -794,6 +811,7 @@ window.addEventListener('keyup',e=>{keysDown.delete(e.code);if(MAP[e.code]==='sh
 window.addEventListener('blur',()=>{keysDown.clear();act.shootHeld=false;});
 function inputVec(){
   if(touchVec.on)return {x:touchVec.x,z:touchVec.z};
+  if(pad.vec.x||pad.vec.z)return {x:pad.vec.x,z:pad.vec.z};
   let x=0,z=0;const k=c=>keysDown.has(c);
   if(k('ArrowLeft')||k('KeyA'))x-=1;if(k('ArrowRight')||k('KeyD'))x+=1;
   if(k('ArrowUp')||k('KeyW'))z-=1;if(k('ArrowDown')||k('KeyS'))z+=1;
@@ -831,8 +849,61 @@ $('subsPanel').addEventListener('click',e=>{
 });
 $('again').onclick=()=>startMatch();
 $('ftMenu').onclick=()=>toMenu();
+// ---------- game controller (Gamepad API, standard layout: Xbox / PlayStation / most pads) ----------
+const PB={A:0,B:1,X:2,Y:3,LB:4,RB:5,LT:6,RT:7,BACK:8,START:9,UP:12,DOWN:13,LEFT:14,RIGHT:15},PAD_DEAD=0.22;
+const pad={on:false,used:false,id:'',prev:[],vec:{x:0,z:0},sprint:false,navDir:0,navAt:0};
+function readPad(){const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs||[])if(g&&g.connected!==false&&g.buttons&&g.axes)return g;return null;}
+function padFocusables(root){return [...root.querySelectorAll('button,input[type=text],tr[data-act]')].filter(e=>!e.disabled&&e.offsetParent!==null&&!e.closest('[hidden]'));}
+function padOverlay(){
+  if(!ui.pause.hidden)return $('subsPanel').hidden?$('pauseMain'):$('subsPanel');
+  if(!ui.ft.hidden)return ui.ft;if(!$('career').hidden)return $('career');if(!ui.menu.hidden)return ui.menu;return null;
+}
+function padFocus(el){document.querySelectorAll('.padfocus').forEach(x=>x.classList.remove('padfocus'));if(!el)return;el.classList.add('padfocus');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',inline:'nearest'});}
+function padMenu(root,down){ // D-pad or stick moves between buttons, A presses, B goes back, Start is the main action
+  const items=padFocusables(root);if(!items.length)return;
+  const cur=items.indexOf(document.activeElement),v=pad.vec,dir=v.z>0.5||v.x>0.5?1:v.z<-0.5||v.x<-0.5?-1:0,now=performance.now();
+  if(dir&&(dir!==pad.navDir||now>=pad.navAt)){pad.navAt=now+(dir!==pad.navDir?380:130);padFocus(items[cur<0?(dir>0?0:items.length-1):(cur+dir+items.length)%items.length]);}
+  pad.navDir=dir;
+  if(down(PB.A)){if(cur>=0)items[cur].click();else padFocus(items[0]);}
+  if(down(PB.B)){if(root.id==='subsPanel')$('subsDone').click();else if(root.id==='pauseMain')togglePause();}
+  if(down(PB.START)){if(root.id==='pauseMain'||root.id==='subsPanel')togglePause();else if(root===ui.menu)$('start').click();else if(root===ui.ft){const b=[...root.querySelectorAll('.go')].find(x=>!x.hidden);if(b)b.click();}}
+}
+function updatePadHints(){
+  const play=!attract&&!!humanTeam&&state!=='fulltime';
+  ui.keys.hidden=isTouch||!play||pad.used;$('padKeys').hidden=!(play&&pad.used);
+  ui.touch.hidden=!(isTouch&&play)||pad.used;$('padNote').hidden=!pad.on;
+  if(pad.on)$('padNote').textContent=`Controller connected (${pad.id.replace(/\s*\(.*$/,'').slice(0,40)||'gamepad'}). D-pad and A to choose, Start to kick off.`;
+}
+function pollPad(){
+  const g=readPad();
+  if(!g){if(pad.on){pad.on=false;pad.vec={x:0,z:0};pad.sprint=false;pad.prev=[];updatePadHints();}return;}
+  if(!pad.on){pad.on=true;pad.id=g.id||'';updatePadHints();}
+  const now=[];for(let i=0;i<17;i++){const b=g.buttons[i];now[i]=!!b&&(b.pressed||b.value>0.5);}
+  const down=i=>now[i]&&!pad.prev[i],up=i=>!now[i]&&pad.prev[i];
+  let x=g.axes[0]||0,z=g.axes[1]||0,m=hyp(x,z);
+  if(m<PAD_DEAD){x=(now[PB.RIGHT]?1:0)-(now[PB.LEFT]?1:0);z=(now[PB.DOWN]?1:0)-(now[PB.UP]?1:0);m=hyp(x,z);} // D-pad when the stick is centred
+  pad.vec=m>=PAD_DEAD?{x:x/m,z:z/m}:{x:0,z:0};
+  pad.sprint=now[PB.LT]||now[PB.RT]||((g.buttons[PB.RT]||{}).value||0)>0.3;
+  if(!pad.used&&(now.some(Boolean)||m>=PAD_DEAD)){pad.used=true;updatePadHints();}
+  const menu=padOverlay();
+  if(menu)padMenu(menu,down);
+  else if(!attract&&state!=='fulltime'){
+    if(down(PB.START))togglePause();
+    if(down(PB.BACK)){camMode=(camMode+1)%CAMS.length;ui.camtag.textContent=CAMS[camMode].name;}
+    if(down(PB.A))act.pass=true;if(down(PB.Y))act.lob=true;if(down(PB.X))act.thru=true;if(down(PB.RB))act.skill=true;if(down(PB.LB))act.sw=true;
+    if(down(PB.B)){act.shootHeld=true;act.slide=true;}if(up(PB.B)&&act.shootHeld){act.shootHeld=false;act.shootRelease=true;}
+  }
+  pad.prev=now;
+}
+function rumble(ms,strong,weak){ // only if the controller is in use and can vibrate
+  if(!pad.used)return;const g=readPad(),a=g&&g.vibrationActuator;
+  if(a&&a.playEffect)try{const r=a.playEffect('dual-rumble',{duration:ms,strongMagnitude:strong,weakMagnitude:weak});if(r&&r.catch)r.catch(()=>{});}catch(e){}
+}
+window.addEventListener('gamepadconnected',()=>pollPad());
+window.addEventListener('gamepaddisconnected',()=>pollPad());
+
 function toMenu(){paused=false;attract=true;ui.pause.hidden=true;ui.ft.hidden=true;ui.menu.hidden=false;$('career').hidden=true;ui.board.hidden=ui.keys.hidden=ui.camtag.hidden=ui.radar.hidden=ui.touch.hidden=ui.power.hidden=true;humanTeam=null;ctrl=null;matchCtx=null;
-  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);setStadium(5);setRefereeKit();
+  applyTeam(teams[0],QUICK[0]);applyTeam(teams[1],QUICK[1]);setStadium(5);setRefereeKit();updatePadHints();
   for(const t of teams){t.cfg=NORMAL;t.score=0;}teams[0].dir=1;teams[1].dir=-1;resetSquads();setupKickoff(teams[0],true);}
 
 // ---------- actions ----------
@@ -868,7 +939,7 @@ function passTo(p,q,lob){
 function shoot(p,power,aimZ,aimH){
   const gx=p.team.dir*HL,dx=gx-ball.x,dz=aimZ-ball.z,d=hyp(dx,dz)||1;
   const speed=16+power*14,T=d/speed,vy=(aimH-BR+0.5*G*T*T)/T;
-  kick(p,dx/d*speed,vy,dz/d*speed,0.4+power*0.6);emit('shot',{p});
+  kick(p,dx/d*speed,vy,dz/d*speed,0.4+power*0.6);emit('shot',{p});if(p===ctrl)rumble(90,0.2,0.5);
 }
 function steal(q,c){
   ball.owner=q;ball.lastTouch=q.team;c.stun=0.55;c.cool=0.7;q.cool=0;q.decideT=0.35;sfx.kick(0.15);
@@ -921,7 +992,7 @@ function startSlide(p,iv){
   if(iv&&(iv.x||iv.z)){const c=iv.x*dx+iv.z*dz;if(c>0.5){dx+=iv.x;dz+=iv.z;}else{dx=iv.x;dz=iv.z;}m=hyp(dx,dz)||1;dx/=m;dz/=m;}
   const sp=Math.max(9.5,hyp(p.vx,p.vz)+2.5);
   p.vx=dx*sp;p.vz=dz*sp;p.sdx=dx;p.sdz=dz;p.slideT=0.65;p.slideCD=1.6;p.slid=false;p.fa=Math.atan2(dx,dz);p.receiving=0;
-  sfx.slide();emit('slide',{p});return true;
+  sfx.slide();emit('slide',{p});if(p===ctrl)rumble(160,0.6,0.3);return true;
 }
 function poke(p,c){ // slide knocks the ball loose in the direction of travel
   const sp=hyp(p.vx,p.vz);
@@ -1160,7 +1231,7 @@ function humanUpdate(dt){
   const defending=!!(ball.owner&&ball.owner.team!==t);
   if(shootBtn){const lab=defending?'SLIDE':'SHOOT';if(shootBtn.textContent!==lab)shootBtn.textContent=lab;}
   if(act.slide){act.slide=false;if(playing&&defending&&!ball.lock&&startSlide(p,iv)){act.shootHeld=false;act.charging=false;act.charge=0;}}
-  const sprint=keysDown.has('ShiftLeft')||keysDown.has('ShiftRight')||touchSprint;
+  const sprint=keysDown.has('ShiftLeft')||keysDown.has('ShiftRight')||touchSprint||pad.sprint;
   let sp=(sprint?8.1:6.4)*(owner?0.92:1)*paceF(p)/0.99*fatigueF(p);
   if(state==='kickoff'||state==='goal'||state==='halftime'||(ball.lock==='kickoff'&&!owner)){p.dvx=p.dvz=0;}
   else if(owner&&ball.lock){p.dvx=p.dvz=0;}
@@ -1368,6 +1439,7 @@ function startRestart(type,team,x,z,info){
   sfx.whistle(1);
 }
 function goal(t){
+  if(humanTeam)rumble(t===humanTeam?450:250,t===humanTeam?1:0.4,0.6);
   t.score++;state='goal';stateT=3.6;ball.inNet=true;scorer=t;for(const x of teams)autoSubs(x);
   ball.owner=null;
   const who=lastKicker();
@@ -1454,7 +1526,7 @@ function fullTime(){
   $('ftH').textContent=a.short;$('ftA').textContent=b.short;$('ftS').textContent=`${a.score}–${b.score}`;
   let line=matchCtx&&matchCtx.career?(a.score===b.score?'Honours even.':`${(a.score>b.score?a:b).name} win.`)+` ${matchCtx.label}.`:a.score===b.score?'The derby ends level.':`${(a.score>b.score?a:b).name} take the derby.`;
   if(humanTeam)line+=humanTeam.score>humanTeam.opp.score?' A win for your side.':humanTeam.score<humanTeam.opp.score?' Your side lose this one.':'';
-  $('ftLine').textContent=line+cardLine(' Cards: ');ui.ft.hidden=false;ui.power.hidden=true;ui.touch.hidden=true;
+  $('ftLine').textContent=line+cardLine(' Cards: ');ui.ft.hidden=false;ui.power.hidden=true;ui.touch.hidden=true;updatePadHints();ui.touch.hidden=true;
 }
 
 // ---------- render ----------
@@ -1860,6 +1932,7 @@ $('importFile').addEventListener('change',e=>{
 let last=performance.now(),acc=0;const STEP=1/60;
 function frame(now){
   let dt=Math.min(0.1,(now-last)/1000);last=now;
+  pollPad();
   if(!paused&&!(window.__fe&&window.__fe.hold)&&state!=='fulltime'){acc+=dt;let n=0;while(acc>=STEP&&n<5){step(STEP);acc-=STEP;n++;}if(n===5)acc=0;}
   updateMeshes(dt);updateCamera(dt);updateHUD();
   renderer.render(scene,camera);
@@ -1867,7 +1940,7 @@ function frame(now){
 }
 
 // test hooks used by tests/verify.js (no effect on play)
-window.__fe={teams,ball,all,foul,offside,startSlide,passTo,toMenu,throughTo,skillMove,makeSub,setStadium,referee,rc,stands:STANDS,model:{overall,makePlayer,statsFor,value,effOvr,runSpeed,paceF,fatigueF,setPlayerData,aiShoot,tackle,FORMATIONS,STADIUM_CAP,STADIUM_COST,TIERS},get stadiumLevel(){return stadiumLevel;},get career(){return career;},set career(v){career=v;},cv,careerApi:{newCareer,careerResult,nextFixture,seasonEnd,buy,sell,upgradeStadium,autoLineup,yourRating,table,saveCareer,loadCareer,openCareer,playFixture,renderCareer,simScore,clubRating},get state(){return state;},get clock(){return clock;},get ctrl(){return ctrl;},
+window.__fe={teams,ball,all,foul,offside,startSlide,passTo,toMenu,throughTo,skillMove,makeSub,setStadium,referee,rc,pad,pollPad,stands:STANDS,model:{overall,makePlayer,statsFor,value,effOvr,runSpeed,paceF,fatigueF,setPlayerData,aiShoot,tackle,FORMATIONS,STADIUM_CAP,STADIUM_COST,TIERS},get stadiumLevel(){return stadiumLevel;},get career(){return career;},set career(v){career=v;},cv,careerApi:{newCareer,careerResult,nextFixture,seasonEnd,buy,sell,upgradeStadium,autoLineup,yourRating,table,saveCareer,loadCareer,openCareer,playFixture,renderCareer,simScore,clubRating},get state(){return state;},get clock(){return clock;},get ctrl(){return ctrl;},
   dims:{HL,HW,GW,GH,BOX_D,BOX_W},get restart(){return sp;},get half(){return half;},get paused(){return paused;},get humanTeam(){return humanTeam;},
   get matchLen(){return matchLen;},gameMin,settings,step(n){for(let i=0;i<n&&state!=='fulltime';i++)step(STEP);},sim(n){for(let i=0;i<n&&state!=='fulltime';i++)step(STEP);updateMeshes(STEP);updateCamera(1);updateHUD();renderer.render(scene,camera);}};
 // boot (with live-update snapshot support in the artifact viewer)

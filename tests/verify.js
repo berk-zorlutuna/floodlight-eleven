@@ -741,6 +741,54 @@ function refCases(pg) {
   ];
 }
 
+
+// ---------------------------------------------------------------- game controller
+const PAD_MOCK = `(()=>{const mk=()=>({pressed:false,value:0,touched:false});const p={id:'Test Pad (STANDARD GAMEPAD Vendor: 045e Product: 02ea)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},mk),timestamp:0,rumbles:[],
+  vibrationActuator:{type:'dual-rumble',playEffect(t,o){p.rumbles.push(o.duration);return Promise.resolve('complete');}}};
+  window.__pad=p;navigator.getGamepads=()=>[p,null,null,null];window.__btn=(i,v)=>{p.buttons[i].pressed=!!v;p.buttons[i].value=v?1:0;};})();`;
+function padCases() {
+  return [
+    { id: 'VC-54', title: 'Game controller', reqs: ['SWR-096'], method: 'T', async run() {
+      const p = await newPage({ initScript: PAD_MOCK });
+      const r = await p.evaluate(() => { const fe = window.__fe, P = window.__pad, q = s => document.querySelector(s), o = {};
+        const poll = () => fe.pollPad(), tap = i => { __btn(i, 1); poll(); __btn(i, 0); poll(); };
+        const steps = n => { for (let i = 0; i < n; i++) { poll(); T.step(1); } };
+        // menus: D-pad moves the focus, A presses, Start kicks off
+        fe.toMenu(); poll(); o.note = !q('#padNote').hidden && /Controller connected/.test(q('#padNote').textContent);
+        tap(13); const f1 = document.activeElement && document.activeElement.textContent; tap(13); const f2 = document.activeElement.textContent; tap(0); const side1 = fe.settings.side;
+        tap(12); tap(0); const side0 = fe.settings.side; o.menu = { f1, f2, side1, side0, ring: document.activeElement.classList.contains('padfocus') };
+        tap(9); o.started = !fe.paused && fe.humanTeam === fe.teams[0] && (fe.state === 'kickoff' || fe.state === 'play');
+        T.toPlay(); if (fe.ball.lock === 'kickoff' && fe.ball.owner && fe.ball.owner.team === fe.humanTeam) tap(0); steps(30);
+        const A = fe.teams[0], B = fe.teams[1], d = A.dir;
+        const free = () => { T.toPlay(); T.reset(); const me = A.players[6], c = B.players[6]; T.park([me, c]); me.x = 0; me.z = 0; T.give(me); poll(); T.step(1); c.x = 0; c.z = -12; c.stun = 9; T.give(c); poll(); T.step(1); return me; };
+        const move = (ax, az, extra) => { const me = free(); const x0 = me.x, z0 = me.z; P.axes[0] = ax; P.axes[1] = az; (extra || []).forEach(i => __btn(i, 1)); steps(60); P.axes[0] = P.axes[1] = 0; (extra || []).forEach(i => __btn(i, 0)); poll(); return { dx: me.x - x0, dz: me.z - z0 }; };
+        o.stick = move(1, 0); o.dead = move(0.12, 0.1); o.diag = move(0.7, 0.7); o.sprint = move(1, 0, [7]);
+        o.dpad = (() => { const me = free(); const z0 = me.z; __btn(12, 1); steps(60); __btn(12, 0); poll(); return me.z - z0; })();
+        o.keysHidden = q('#keys').hidden && !q('#padKeys').hidden;
+        const withBall = () => { T.toPlay(); T.reset(); const me = A.players[6], m = A.players[9]; T.park([me, m]); me.x = 0; me.z = 0; T.face(me, d, 0); m.x = d * 14; m.z = 2; T.give(me); poll(); T.step(1); return me; };
+        const passWith = b => { const me = withBall(); const e0 = T.ev.length; tap(b); T.step(1); const e = T.ev.slice(e0).find(e => e.k === 'pass' && e.p === me); return e ? (e.through ? 'through' : e.lob ? 'lob' : 'ground') : 'none'; };
+        o.A = passWith(0); o.Y = passWith(3); o.X = passWith(2);
+        { const me = withBall(); const e0 = T.ev.length; P.rumbles.length = 0; __btn(1, 1); steps(30); fe.sim(1); const bar = !q('#power').hidden; __btn(1, 0); poll(); T.step(1); o.B = { bar, shot: T.ev.slice(e0).some(e => e.k === 'shot' && e.p === me), rumble: P.rumbles.slice() }; }
+        { const me = withBall(); tap(5); T.step(1); o.RB = me.skillT > 0; }
+        { T.toPlay(); T.reset(); const c = B.players[6]; c.x = 0; c.z = 0; c.stun = 9; T.give(c); poll(); T.step(2); const before = fe.ctrl; tap(4); T.step(1); o.LB = !!before && fe.ctrl !== before && fe.ctrl.team === A; }
+        { T.toPlay(); T.reset(); const c = B.players[6], me = A.players[6]; T.park([c, me]); c.x = 0; c.z = 0; c.fa = -Math.PI / 2; c.stun = 5; T.give(c); me.x = -2.2; me.z = 0; poll(); T.step(1); tap(1); T.step(2); o.slide = me.slideT > 0; }
+        { const cam0 = q('#camtag').textContent; tap(8); o.back = q('#camtag').textContent !== cam0; }
+        tap(9); const paused = fe.paused; tap(13); const focus = !!document.activeElement.closest('#pauseMain'); tap(1); o.pause = { paused, focus, resumed: !fe.paused };
+        tap(9); tap(9); o.startResume = !fe.paused;
+        // rumble on a goal for the user's side
+        T.toPlay(); T.reset(); T.park([]); B.players[0].cool = 99; P.rumbles.length = 0; T.loose({ x: A.dir * 49, z: 0, y: 0.5, vx: A.dir * 15, lastTouch: A }); T.until(() => fe.state === 'goal', 120); B.players[0].cool = 0; o.goalRumble = P.rumbles.slice();
+        return o; });
+      await p.context().close();
+      const fw = v => v.dx > 3 && Math.abs(v.dz) < 0.5;
+      const ok = r.note && r.menu.f1 === 'Harbor City' && r.menu.f2 === 'Northvale' && r.menu.side1 === 1 && r.menu.side0 === 0 && r.menu.ring && r.started
+        && fw(r.stick) && Math.hypot(r.dead.dx, r.dead.dz) < 0.05 && r.diag.dx > 2 && r.diag.dz > 2 && r.sprint.dx > r.stick.dx * 1.15 && r.dpad < -3 && r.keysHidden
+        && r.A === 'ground' && r.Y === 'lob' && r.X === 'through' && r.B.bar && r.B.shot && r.B.rumble.length > 0 && r.RB && r.LB && r.slide && r.back
+        && r.pause.paused && r.pause.focus && r.pause.resumed && r.startResume && r.goalRumble.includes(450);
+      return { pass: !!ok, evidence: `With a standard gamepad connected the menu shows "Controller connected" ${r.note}. D-pad down focused "${r.menu.f1}", then "${r.menu.f2}" (highlighted ${r.menu.ring}); A chose it (side ${r.menu.side1}); up and A chose Harbor City again (side ${r.menu.side0}); Start kicked off a match as Harbor City ${r.started}. In 1 s: left stick right moved ${r.stick.dx.toFixed(1)} along x; a 0.15 push inside the dead zone moved ${Math.hypot(r.dead.dx, r.dead.dz).toFixed(2)}; a diagonal moved ${r.diag.dx.toFixed(1)}/${r.diag.dz.toFixed(1)}; with RT ${r.sprint.dx.toFixed(1)}; D-pad up ${r.dpad.toFixed(1)} along z. Controller hints replace the keyboard hints ${r.keysHidden}. A played a ${r.A} pass, Y a ${r.Y} pass, X a ${r.X} ball. Holding B showed the power bar ${r.B.bar} and releasing it shot ${r.B.shot} with a ${r.B.rumble.join(',')} ms rumble. RB started a skill move ${r.RB}; LB switched player ${r.LB}; B while defending slid in ${r.slide}; Back changed the camera ${r.back}. Start paused ${r.pause.paused}, D-pad focused the pause menu ${r.pause.focus}, B resumed ${r.pause.resumed}; Start twice paused and resumed ${r.startResume}. A goal for the user's side rumbled for ${r.goalRumble.join(',')} ms.` };
+    } },
+  ];
+}
+
 // ---------------------------------------------------------------- report
 function gitInfo() {
   try { return { commit: execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim(), dirty: execSync('git status --porcelain floodlight-eleven.html', { cwd: ROOT }).toString().trim() !== '' }; } catch (e) { return { commit: 'unknown', dirty: false }; }
@@ -789,7 +837,7 @@ function writeReport(meta) {
   const pg = await newPage();
   await pg.addScriptTag({ content: OFFSIDE_HELPER + STATS_HELPER });
   await pg.screenshot({ path: path.join(OUT_DIR, 'menu.png') }).catch(() => {});
-  const list = [...cases(pg), ...moreCases(), ...careerCases(pg), ...refCases(pg)];
+  const list = [...cases(pg), ...moreCases(), ...careerCases(pg), ...refCases(pg), ...padCases()];
   const only = process.argv.slice(2);
   for (const c of list) {
     if (only.length && !only.includes(c.id)) continue;

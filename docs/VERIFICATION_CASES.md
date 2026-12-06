@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | Software Verification Cases |
 | Software | `floodlight-eleven.html` |
-| Version | 1.5 |
+| Version | 1.6 |
 | Verifies | [Software Requirements](SOFTWARE_REQUIREMENTS.md) |
 | Results | [Verification Results](VERIFICATION_RESULTS.md) |
-| Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-53. |
+| Implementation | `tests/verify.js` (automated); VC-31 is manual. VC-34 runs last, after VC-54. |
 
 ## 1. Approach
 
@@ -574,6 +574,25 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
   - there is no count at the kick-off or the free kick
   - computer takers never run out of time
 
+### VC-54 — Game controller
+- **Requirements:** SWR-096 · **Method:** T
+- **Procedure:** In a fresh page, connect a simulated standard gamepad that records rumble requests. Then:
+  1. On the start menu: press D-pad down twice, A, D-pad up, A, then Start.
+  2. In the match: push the left stick right for 1 s; push it 0.15 (inside the dead zone); push it diagonally; push right with RT held; press D-pad up.
+  3. With the ball: press A, Y and X, and hold then release B, each from a fresh set-up; press RB.
+  4. Without the ball: press LB; when defending, press B.
+  5. Press Back; Start; D-pad down; B; Start twice.
+  6. Score a goal for the user's side.
+- **Pass if:**
+  - the menu shows the controller; the focus moves Harbor City → Northvale with a highlight, and A selects each option
+  - Start kicks off a match as Harbor City
+  - the stick moves the player more than 3 the right way; the dead-zone push does not move him; the diagonal moves both ways; RT goes at least 15% further; D-pad up moves him up the screen
+  - controller hints replace the keyboard hints
+  - A, Y and X play ground, lofted and through passes; holding B shows the power bar and releasing it shoots, with a rumble
+  - RB starts a skill move, LB switches player, B while defending slides, Back changes the camera
+  - Start pauses, the D-pad focuses the pause menu, B resumes, and Start twice pauses and resumes
+  - the goal rumbles for 450 ms
+
 ### VC-34 — No script errors across the whole run
 - **Requirements:** SWR-003 · **Method:** T
 - **Procedure:** Record every uncaught error and console error on every page throughout the run, apart from the blocked web-font requests. The run includes 16 complete 5-minute matches.
@@ -622,6 +641,7 @@ Playwright with Chromium must be available (`npm i -D playwright && npx playwrig
 | SWR-093 | VC-27 |
 | SWR-094 | VC-28, VC-31 |
 | SWR-095 | VC-29 |
+| SWR-096 | VC-54 |
 | SWR-100 | VC-30 |
 | SWR-101 | VC-31 |
 | SWR-110 | VC-35 |

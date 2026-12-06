@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | SYS — System Requirements Specification |
 | Product | Floodlight Eleven, a 3D 11-a-side football game for the web browser |
-| Version | 1.4 (goal kicks are counted down from eight) |
+| Version | 1.6 (adds game-controller play) |
 | Related | [Software Requirements](SOFTWARE_REQUIREMENTS.md) · [Verification Cases](VERIFICATION_CASES.md) · [Verification Results](VERIFICATION_RESULTS.md) |
 
 ## 1. Purpose and scope
@@ -59,7 +59,7 @@ Besides one-off matches, the user can found a club and run it over many seasons.
 
 ### 4.4 Player control and playability
 
-**SYS-12 — Input.** The user shall control the game with a keyboard on desktop computers, and with on-screen touch controls on touch-screen devices.
+**SYS-12 — Input.** The user shall control the game with a keyboard on desktop computers, with on-screen touch controls on touch-screen devices, and with a game controller (joystick or gamepad) wherever the browser supports one. With a controller the user shall be able to play matches and use the menus without a mouse.
 
 **SYS-13 — Ball skills.** The user shall be able to:
 - move, sprint and switch player
@@ -122,7 +122,7 @@ Players shall improve, decline and retire over time.
 | SYS-09 | SWR-030, SWR-031, SWR-032 |
 | SYS-10 | SWR-040, SWR-041, SWR-042 |
 | SYS-11 | SWR-043, SWR-044, SWR-045 |
-| SYS-12 | SWR-090, SWR-091 |
+| SYS-12 | SWR-090, SWR-091, SWR-096 |
 | SYS-13 | SWR-070, SWR-080, SWR-081, SWR-090, SWR-140, SWR-141 |
 | SYS-14 | SWR-061, SWR-071, SWR-072, SWR-073 |
 | SYS-15 | SWR-090 |
